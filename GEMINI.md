@@ -1,7 +1,7 @@
 # App Portfolio (`benweston.site`) - Agent Instructions & Project Context
 
 ## Project Overview
-This repository contains the source code for Ben Weston's personal website, engineering portfolio, and technical writing hub at [benweston.site](https://benweston.site/). The site showcases enterprise Linux architecture, systems engineering, developer productivity tooling, and cloud infrastructure.
+This repository contains the source code for Ben Weston's personal website and engineering portfolio at [benweston.site](https://benweston.site/). The site showcases enterprise Linux architecture, systems engineering, developer productivity tooling, and cloud infrastructure.
 
 ---
 

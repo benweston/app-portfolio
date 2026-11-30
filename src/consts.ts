@@ -4,4 +4,4 @@
 export const SITE_TITLE = 'Ben Weston';
 export const SITE_SUBTITLE = 'Enterprise Linux · Systems & DevEx · Cloud Architecture';
 export const SITE_DESCRIPTION =
-	'Personal portfolio showcasing projects, technical writing, and professional experience.';
+	'Personal portfolio showcasing projects and professional experience.';

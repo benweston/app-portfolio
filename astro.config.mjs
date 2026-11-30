@@ -12,10 +12,6 @@ export default defineConfig({
 			status: 301,
 			destination: '/',
 		},
-		'/blog': {
-			status: 301,
-			destination: 'https://blog.benweston.site',
-		},
 	},
 	integrations: [mdx(), sitemap()],
 	fonts: [

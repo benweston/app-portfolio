@@ -10,16 +10,6 @@
           "source": "/home",
           "destination": "/",
           "type": 301
-        },
-        {
-          "source": "/blog",
-          "destination": "https://blog.benweston.site",
-          "type": 301
-        },
-        {
-          "source": "/blog/**",
-          "destination": "https://blog.benweston.site",
-          "type": 301
         }
       ]
     },
@@ -32,16 +22,6 @@
         {
           "source": "/home",
           "destination": "/",
-          "type": 301
-        },
-        {
-          "source": "/blog",
-          "destination": "https://blog.benweston.site",
-          "type": 301
-        },
-        {
-          "source": "/blog/**",
-          "destination": "https://blog.benweston.site",
           "type": 301
         }
       ]

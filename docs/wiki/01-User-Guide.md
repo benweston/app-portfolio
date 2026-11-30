@@ -150,7 +150,7 @@ Site title, header subtitle, and default descriptions are managed in [`src/const
 export const SITE_TITLE = 'Ben Weston';
 export const SITE_SUBTITLE = 'Enterprise Linux · Systems & DevEx · Cloud Architecture';
 export const SITE_DESCRIPTION =
-	'Personal portfolio showcasing projects, technical writing, and professional experience.';
+	'Personal portfolio showcasing projects and professional experience.';
 ```
 
 </div>
@@ -165,7 +165,6 @@ All routes are wrapped in [`src/layouts/PageLayout.astro`](https://github.com/be
 2. **About (`/about` — [`src/pages/about.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/about.astro)):** Hero photography, *Early Background*, and *Engineering Journey* narrative sections.   
 3. **Experience (`/experience` — [`src/pages/experience.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/experience.astro)):** Keele University MSc Computer Science studies and vertical career timelines across Springer Nature and BioMed Central.   
 4. **Projects (`/projects` — [`src/pages/projects.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/projects.astro)):** Categorised open-source repository directory structured across the three core engineering pillars (*Linux & Systems*, *Software & DX*, and *Cloud & Architecture*).   
-5. **Blog (`/blog` → [`blog.benweston.site`](https://blog.benweston.site/)):** Linked in [`Header.astro`](https://github.com/benweston/app-portfolio/blob/main/src/components/Header.astro) and routed via HTTP `301` edge redirects in `firebase.json` and `astro.config.mjs`.   
 
 </div>
 
