@@ -184,10 +184,10 @@ git push origin main
 - Key user-facing updates, new pages, or major architectural milestones.
 
 ## Key Focus Areas
-- Deep-dive technical changes across Linux, DX, Cloud, or CI/CD.
+- Deep-dive technical changes across Shell/Python, ML, Local AI, Agentic Engineering, or CI/CD.
 
 ## Next Steps
-- Planned follow-up tasks and roadmap items.
+- Planned follow-up improvements and next iterations.
 ```
 
 6. Click **Publish release**.   

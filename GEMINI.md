@@ -37,7 +37,6 @@ Content and profile cards follow a defined four-layer progression:
 ```text
 app-portfolio/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/     # Standardised GitHub issue templates (task.md)
 │   └── workflows/          # GitHub Actions pipelines (ci.yml, deploy-staging.yml, deploy-production.yml, sync-wiki.yml)
 ├── assets/                 # Repository-level assets (banners, diagrams, screenshots)
 │   ├── banners/            # Header and promotional banners (e.g. main-banner.png)
@@ -186,7 +185,7 @@ All commit messages in this repository MUST strictly follow the [Conventional Co
 - **Header Format:** Keep the summary concise (aim for `<= 72` characters), use imperative lowercase mood, and omit a trailing full stop (e.g. `feat(ui): add floating glass header`).   
 - **Scopes:** Use concise lowercase scopes reflecting the affected area where helpful (e.g. `ui`, `assets`, `deps`, `release`, `ci`, `wiki`, `about`, `experience`, `home`).   
 - **Breaking Changes:** Correlate with `MAJOR` in SemVer. Mark breaking changes with `!` before the colon (e.g. `refactor(ui)!: drop legacy layout`) and/or a `BREAKING CHANGE: <description>` footer.   
-- **Body & Footers:** Separate optional multi-line bodies and trailers from the header with a blank line. Never include issue-closing trailers (e.g. `Closes #12`) without explicit prior user consent.   
+- **Body & Footers:** Separate optional multi-line bodies and trailers from the header with a blank line.   
 
 ---
 
@@ -217,49 +216,13 @@ When cutting a release (standardised on the [sublime-font-checks](https://github
 
 ## Coding Standards & Agent Guidelines
 
-- **Git, Deployment & Ticket Closure Consent (CRITICAL):** Agents **must never** execute `git commit`, `git push`, `git tag`, `firebase deploy`, or close GitHub issues (including using `closes #<n>` in commit messages) without explicit prior instruction and consent from the user for that specific action. Because pushing to `main` automatically deploys to `stage.benweston.site` (and pushing `v*` tags deploys to `benweston.site`), all work must remain in the local working tree unless the user explicitly asks to commit, push, or deploy, and tickets remain open until signed off on live.   
+- **Git & Deployment Consent (CRITICAL):** Agents **must never** execute `git commit`, `git push`, `git tag`, or `firebase deploy` without explicit prior instruction and consent from the user for that specific action. Because pushing to `main` automatically deploys to `stage.benweston.site` (and pushing `v*` tags deploys to `benweston.site`), all work must remain in the local working tree unless the user explicitly asks to commit, push, or deploy.   
 - **Conventional Commits:** All proposed or executed commit messages MUST conform to the [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) specification defined in this document.   
 - **Language & Locale:** Standardise on British English (en-GB) for all copy, documentation, and user-facing text (e.g. *optimised*, *containerised*, *virtualisation*, *colour*). Avoid em dashes in website copy. Document root must set `<html lang="en-GB">`.   
-- **Google Cloud Naming:** Use "Google Cloud", never "Google Cloud Platform" or "GCP".
-- **Semantic & Accessible HTML:** Adhere to WCAG 2.1 AA accessibility guidelines. Use semantic tags (`<header>`, `<main>`, `<article>`, `<nav>`, `<aside>`, `<footer>`). Ensure high contrast and appropriate `alt` attributes.
-- **Content Collections Integrity:** New content collections in `src/content/` must satisfy schemas defined in `src/content.config.ts`.
-- **Asset Boundaries:** Do **not** overwrite, delete, or relocate binary files in `assets/` (e.g. `main-banner.png`) without explicit user permission.
-- **Privacy & Security:** Never include personal email addresses or sensitive credentials in public-facing documentation, wikis, or source code. Always use generic role titles (e.g. *Project Owner*, *Repository Administrator*).
-- **Documentation Preservation:** Maintain documentation integrity. Keep existing comments, licenses, and docstrings intact.
-- **Markdown Hard Line Breaks:** Across all Markdown files, documentation, and GitHub issue/release bodies, explicitly enforce line endings on all non-heading and non-code-block text lines (including paragraphs, list items, and blockquotes) by appending **3 trailing spaces** (`   `) at the end of each line.
-
----
-
-## Standardised Issue & Ticket Specification
-
-All issues, user stories, and project board cards MUST strictly follow the exact 4-section structure below (with 3 trailing spaces at the end of every non-heading/non-code line). No deviations or ad-hoc formats are permitted. Acceptance criteria represent hard requirements that must be verified prior to promoting any work to Done.
-
-```markdown
-### Overview
-
-[Concise 1–2 sentence statement of purpose, context, and outcome]   
-
-### Requirements & Scope
-
-1. **[Area 1]:** [Specific deliverable]   
-2. **[Area 2]:** [Specific deliverable]   
-3. **[Area 3]:**   
-   - **[Sub-item A]:** [Details]   
-   - **[Sub-item B]:** [Details]   
-4. **[Area 4]:** [Specific deliverable]   
-
-### Technical Considerations
-
-- [Styling, architecture, performance, or accessibility constraints]   
-- [Theme, framework, or runtime considerations]   
-- [Standards compliance (e.g. WCAG 2.1 AA, en-GB)]   
-
----
-
-### Acceptance Criteria
-
-- [ ] Page/feature builds cleanly with `npx astro check` and `npm run build`.   
-- [ ] [Verifiable check 2]   
-- [ ] [Verifiable check 3]   
-- [ ] Deployed and verified on the staging environment (`stage.benweston.site`).   
-```
+- **Google Cloud Naming:** Use "Google Cloud", never "Google Cloud Platform" or "GCP".   
+- **Semantic & Accessible HTML:** Adhere to WCAG 2.1 AA accessibility guidelines. Use semantic tags (`<header>`, `<main>`, `<article>`, `<nav>`, `<aside>`, `<footer>`). Ensure high contrast and appropriate `alt` attributes.   
+- **Content Collections Integrity:** New content collections in `src/content/` must satisfy schemas defined in `src/content.config.ts`.   
+- **Asset Boundaries:** Do **not** overwrite, delete, or relocate binary files in `assets/` (e.g. `main-banner.png`) without explicit user permission.   
+- **Privacy & Security:** Never include personal email addresses or sensitive credentials in public-facing documentation, wikis, or source code. Always use generic role titles (e.g. *Project Owner*, *Repository Administrator*).   
+- **Documentation Preservation:** Maintain documentation integrity. Keep existing comments, licenses, and docstrings intact.   
+- **Markdown Hard Line Breaks:** Across all Markdown files, documentation, and GitHub release bodies, explicitly enforce line endings on all non-heading and non-code-block text lines (including paragraphs, list items, and blockquotes) by appending **3 trailing spaces** (`   `) at the end of each line.   
