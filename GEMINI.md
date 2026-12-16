@@ -152,6 +152,43 @@ Trunk-Based Development with automated checks and promotion:
 
 ---
 
+## Commit Message Specification (Conventional Commits v1.0.0)
+
+All commit messages in this repository MUST strictly follow the [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) specification.   
+
+```text
+<type>[optional (<scope>)][optional !]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+### Standard Types
+
+| Type | Purpose | SemVer Impact |
+| :--- | :--- | :--- |
+| `feat` | New feature, page, or user-facing UI capability | `MINOR` |
+| `fix` | Bug fix or visual/accessibility defect correction | `PATCH` |
+| `docs` | Documentation updates (`README.md`, `GEMINI.md`, `docs/wiki/`) | None |
+| `refactor` | Code or structural change that neither fixes a bug nor adds a feature | None |
+| `perf` | Performance optimisation | `PATCH` |
+| `style` | Non-functional formatting or whitespace adjustments | None |
+| `build` | Build system or Astro/Vite configuration changes | None |
+| `ci` | GitHub Actions workflow changes (`.github/workflows/`) | None |
+| `chore` | Routine maintenance, dependency bumps (`chore(deps)`), or releases (`chore(release)`) | None |
+| `test` | Adding or updating automated checks/tests | None |
+| `revert` | Reverts a previous commit | Varies |
+
+### Formatting Rules
+
+- **Header Format:** Keep the summary concise (aim for `<= 72` characters), use imperative lowercase mood, and omit a trailing full stop (e.g. `feat(ui): add floating glass header`).   
+- **Scopes:** Use concise lowercase scopes reflecting the affected area where helpful (e.g. `ui`, `assets`, `deps`, `release`, `ci`, `wiki`, `about`, `experience`, `projects`).   
+- **Breaking Changes:** Correlate with `MAJOR` in SemVer. Mark breaking changes with `!` before the colon (e.g. `refactor(ui)!: drop legacy layout`) and/or a `BREAKING CHANGE: <description>` footer.   
+- **Body & Footers:** Separate optional multi-line bodies and trailers from the header with a blank line. Never include issue-closing trailers (e.g. `Closes #12`) without explicit prior user consent.   
+
+---
+
 ## Release Workflow
 
 When cutting a release (standardised on the [sublime-font-checks](https://github.com/benweston/sublime-font-checks) convention):
@@ -179,7 +216,8 @@ When cutting a release (standardised on the [sublime-font-checks](https://github
 
 ## Coding Standards & Agent Guidelines
 
-- **Git, Deployment & Ticket Closure Consent (CRITICAL):** Agents **must never** execute `git commit`, `git push`, `git tag`, `firebase deploy`, or close GitHub issues (including using `closes #<n>` in commit messages) without explicit prior instruction and consent from the user for that specific action. Because pushing to `main` automatically deploys to `stage.benweston.site` (and pushing `v*` tags deploys to `benweston.site`), all work must remain in the local working tree unless the user explicitly asks to commit, push, or deploy, and tickets remain open until signed off on live.
+- **Git, Deployment & Ticket Closure Consent (CRITICAL):** Agents **must never** execute `git commit`, `git push`, `git tag`, `firebase deploy`, or close GitHub issues (including using `closes #<n>` in commit messages) without explicit prior instruction and consent from the user for that specific action. Because pushing to `main` automatically deploys to `stage.benweston.site` (and pushing `v*` tags deploys to `benweston.site`), all work must remain in the local working tree unless the user explicitly asks to commit, push, or deploy, and tickets remain open until signed off on live.   
+- **Conventional Commits:** All proposed or executed commit messages MUST conform to the [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) specification defined in this document.   
 - **Language & Locale:** Standardise on British English (en-GB) for all copy, documentation, and user-facing text (e.g. *optimised*, *containerised*, *virtualisation*, *colour*). Document root must set `<html lang="en-GB">`.
 - **Google Cloud Naming:** Use "Google Cloud", never "Google Cloud Platform" or "GCP".
 - **Semantic & Accessible HTML:** Adhere to WCAG 2.1 AA accessibility guidelines. Use semantic tags (`<header>`, `<main>`, `<article>`, `<nav>`, `<aside>`, `<footer>`). Ensure high contrast and appropriate `alt` attributes.
