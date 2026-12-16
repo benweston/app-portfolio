@@ -10,6 +10,11 @@
           "source": "/home",
           "destination": "/",
           "type": 301
+        },
+        {
+          "source": "/projects",
+          "destination": "/#projects",
+          "type": 301
         }
       ]
     },
@@ -22,6 +27,11 @@
         {
           "source": "/home",
           "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/projects",
+          "destination": "/#projects",
           "type": 301
         }
       ]

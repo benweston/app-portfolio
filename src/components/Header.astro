@@ -33,13 +33,6 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 				>
 					Experience
 				</a>
-				<a
-					href="/projects"
-					class:list={[{ active: pathname === '/projects' }]}
-					aria-current={pathname === '/projects' ? 'page' : undefined}
-				>
-					Projects
-				</a>
 			</div>
 			<ThemeToggle />
 		</div>

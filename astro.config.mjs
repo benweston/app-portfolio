@@ -12,6 +12,10 @@ export default defineConfig({
 			status: 301,
 			destination: '/',
 		},
+		'/projects': {
+			status: 301,
+			destination: '/#projects',
+		},
 	},
 	integrations: [mdx(), sitemap()],
 	fonts: [
