@@ -22,12 +22,11 @@ const ogImage = await getImage({ src: image, width: 1200, format: 'png' });
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-<!-- Theme Detection (Blocking inline script to prevent FOUC) -->
+<!-- Theme Detection (Blocking inline script to prevent FOUC; defaults to dark) -->
 <script is:inline>
 	(() => {
 		const storedTheme = typeof localStorage !== 'undefined' && localStorage.getItem('theme');
-		const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-		const theme = storedTheme || (prefersDark ? 'dark' : 'light');
+		const theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
 		document.documentElement.setAttribute('data-theme', theme);
 	})();
 </script>

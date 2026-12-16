@@ -9,59 +9,26 @@ const pageDescription =
 
 <PageLayout title={pageTitle} description={pageDescription}>
 	<style>
-		/* Page Header */
-		.page-header {
-			margin-bottom: 2.5rem;
-		}
-
-		.page-title {
-			font-size: 2.5rem;
-			font-weight: 700;
-			margin-bottom: 0.25rem;
-			letter-spacing: -0.02em;
-		}
-
-		.page-subtitle {
-			font-size: 1.2rem;
-			color: var(--accent);
-			font-weight: 700;
-		}
-
-		.page-lead {
-			margin-top: 1rem;
-			font-size: 1.1rem;
-			line-height: 1.7;
-			color: rgb(var(--gray-dark));
-		}
-
 		/* Content Sections */
 		section {
 			margin-top: 3rem;
 		}
 
 		.section-header {
-			display: flex;
-			justify-content: space-between;
-			align-items: baseline;
 			margin-bottom: 1.75rem;
-			border-bottom: 2px solid var(--border-color);
-			padding-bottom: 0.5rem;
-		}
-
-		.section-header h2 {
-			margin: 0;
-			font-size: 1.65rem;
 		}
 
 		/* Organisation Block */
 		.org-group {
-			background: var(--bg-surface);
-			border: 1px solid var(--border-color);
-			border-radius: 12px;
-			padding: 1.5rem 1.75rem;
+			background: var(--glass-bg);
+			border: 1px solid var(--glass-border);
+			border-radius: 18px;
+			padding: 1.65rem 1.85rem;
 			margin-bottom: 2rem;
-			box-shadow: 0 2px 8px rgba(0, 0, 0, 4%);
-			transition: background-color 0.2s ease, border-color 0.2s ease;
+			box-shadow: var(--box-shadow);
+			backdrop-filter: var(--glass-blur);
+			-webkit-backdrop-filter: var(--glass-blur);
+			transition: background 0.2s ease, border-color 0.2s ease;
 		}
 
 		.org-group:last-child {
@@ -76,7 +43,7 @@ const pageDescription =
 			gap: 0.5rem 1rem;
 			padding-bottom: 1rem;
 			margin-bottom: 1.5rem;
-			border-bottom: 1px solid var(--border-color);
+			border-bottom: 1px solid var(--glass-border);
 		}
 
 		.org-name {
@@ -88,7 +55,7 @@ const pageDescription =
 
 		.org-meta {
 			font-size: 0.9rem;
-			color: rgb(var(--gray-dark));
+			color: rgb(var(--gray));
 			font-weight: 700;
 		}
 
@@ -107,7 +74,7 @@ const pageDescription =
 			bottom: 0.45rem;
 			left: 0.45rem;
 			width: 2px;
-			background-color: var(--border-color);
+			background-color: var(--glass-border);
 		}
 
 		.timeline-item {
@@ -126,7 +93,7 @@ const pageDescription =
 			width: 1rem;
 			height: 1rem;
 			border-radius: 50%;
-			background-color: var(--bg-surface);
+			background-color: var(--bg-surface-solid);
 			border: 3px solid rgb(var(--gray));
 			box-sizing: border-box;
 			z-index: 1;
@@ -135,11 +102,9 @@ const pageDescription =
 		.timeline-item.current .timeline-marker {
 			border-color: var(--accent);
 			background-color: var(--accent);
-			box-shadow: 0 0 0 3px rgba(35, 55, 255, 0.15);
-		}
-
-		:global([data-theme='dark']) .timeline-item.current .timeline-marker {
-			box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+			box-shadow:
+				0 0 0 4px rgba(var(--accent-rgb), 0.22),
+				0 0 14px rgba(var(--accent-rgb), 0.45);
 		}
 
 		.role-header {
@@ -159,19 +124,20 @@ const pageDescription =
 		}
 
 		.role-date {
-			font-size: 0.85rem;
+			font-size: 0.84rem;
 			font-weight: 700;
 			color: rgb(var(--gray-dark));
-			background-color: rgb(var(--gray-light));
-			border: 1px solid var(--border-color);
-			padding: 0.15rem 0.6rem;
+			background: var(--glass-well-bg);
+			border: 1px solid var(--glass-border);
+			padding: 0.18rem 0.68rem;
 			border-radius: 999px;
 			white-space: nowrap;
 		}
 
 		.timeline-item.current .role-date,
 		.education-card.current .role-date {
-			border-color: var(--accent);
+			background: rgba(var(--accent-rgb), 0.14);
+			border-color: rgba(var(--accent-rgb), 0.45);
 			color: var(--accent);
 		}
 
@@ -192,32 +158,19 @@ const pageDescription =
 		}
 
 		.tag-list {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.45rem;
-			list-style: none;
-			padding: 0;
-			margin: 0.75rem 0 0 0;
-		}
-
-		.tag {
-			font-size: 0.75rem;
-			background-color: rgb(var(--gray-light));
-			color: rgb(var(--gray-dark));
-			border: 1px solid var(--border-color);
-			padding: 0.2rem 0.55rem;
-			border-radius: 4px;
-			font-weight: 700;
+			margin-top: 0.75rem;
 		}
 
 		/* Education Card */
 		.education-card {
-			background: var(--bg-surface);
-			border: 1px solid var(--border-color);
-			border-radius: 12px;
-			padding: 1.5rem 1.75rem;
-			box-shadow: 0 2px 8px rgba(0, 0, 0, 4%);
-			transition: background-color 0.2s ease, border-color 0.2s ease;
+			background: var(--glass-bg);
+			border: 1px solid var(--glass-border);
+			border-radius: 18px;
+			padding: 1.65rem 1.85rem;
+			box-shadow: var(--box-shadow);
+			backdrop-filter: var(--glass-blur);
+			-webkit-backdrop-filter: var(--glass-blur);
+			transition: background 0.2s ease, border-color 0.2s ease;
 		}
 
 		.education-header {
@@ -228,7 +181,7 @@ const pageDescription =
 			gap: 0.5rem 1rem;
 			padding-bottom: 0.85rem;
 			margin-bottom: 1rem;
-			border-bottom: 1px solid var(--border-color);
+			border-bottom: 1px solid var(--glass-border);
 		}
 
 		.education-institution {
@@ -250,57 +203,6 @@ const pageDescription =
 		}
 
 		.education-card .achievements strong {
-			color: rgb(var(--black));
-		}
-
-		/* Call to Action Section */
-		.cta-section {
-			margin-top: 3.5rem;
-			padding-top: 2rem;
-			border-top: 1px solid var(--border-color);
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: space-between;
-			gap: 1rem;
-		}
-
-		.action-buttons {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.75rem;
-		}
-
-		.btn {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.5rem;
-			padding: 0.6rem 1.2rem;
-			border-radius: 8px;
-			font-weight: 700;
-			text-decoration: none;
-			font-size: 0.95rem;
-			transition: background-color 0.2s ease, transform 0.1s ease;
-		}
-
-		.btn-primary {
-			background-color: var(--accent);
-			color: #fff;
-		}
-
-		.btn-primary:hover {
-			background-color: var(--accent-dark);
-			color: #fff;
-		}
-
-		.btn-secondary {
-			background-color: rgb(var(--gray-light));
-			color: rgb(var(--black));
-			border: 1px solid var(--border-color);
-		}
-
-		.btn-secondary:hover {
-			background-color: var(--border-color);
 			color: rgb(var(--black));
 		}
 
@@ -333,22 +235,9 @@ const pageDescription =
 		}
 
 		@media (max-width: 480px) {
-			.page-title {
-				font-size: 2rem;
-			}
-
 			.org-group,
 			.education-card {
 				padding: 1rem;
-			}
-
-			.action-buttons {
-				width: 100%;
-				flex-direction: column;
-			}
-
-			.btn {
-				justify-content: center;
 			}
 		}
 	</style>

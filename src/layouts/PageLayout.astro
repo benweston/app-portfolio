@@ -22,24 +22,30 @@ const { title, description, image } = Astro.props;
 				width: 1280px;
 				max-width: calc(100% - 2.5em);
 				margin: 0 auto;
-				padding: 3em 1em;
+				padding: 2.25em 0 3em;
 			}
 
 			@media (max-width: 720px) {
 				main {
-					padding: 1.5em 1em;
+					padding: 1.5em 0 2.25em;
 				}
 			}
 
 			@media (max-width: 480px) {
 				main {
 					max-width: calc(100% - 1.5em);
-					padding: 1.25em 0.75em;
+					padding: 1.25em 0 2em;
 				}
 			}
 		</style>
 	</head>
 	<body>
+		<div class="ambient-backdrop" aria-hidden="true">
+			<div class="ambient-sweep ambient-sweep-1"></div>
+			<div class="ambient-sweep ambient-sweep-2"></div>
+			<div class="ambient-sweep ambient-sweep-3"></div>
+			<div class="ambient-glow-amber"></div>
+		</div>
 		<Header />
 		<main>
 			<slot />

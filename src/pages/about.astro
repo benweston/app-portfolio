@@ -11,22 +11,8 @@ const pageDescription =
 
 <PageLayout title={pageTitle} description={pageDescription}>
 	<style>
-		/* Page Header */
 		.page-header {
 			margin-bottom: 2rem;
-		}
-
-		.page-title {
-			font-size: 2.5rem;
-			font-weight: 700;
-			margin-bottom: 0.25rem;
-			letter-spacing: -0.02em;
-		}
-
-		.page-subtitle {
-			font-size: 1.2rem;
-			color: var(--accent);
-			font-weight: 700;
 		}
 
 		/* Hero Banner & Lead */
@@ -39,11 +25,13 @@ const pageDescription =
 
 		.about-photo-frame {
 			margin: 0;
-			border-radius: 12px;
+			border-radius: 18px;
 			overflow: hidden;
 			box-shadow: var(--box-shadow);
-			border: 1px solid var(--border-color);
-			background: var(--bg-surface);
+			border: 1px solid var(--glass-border);
+			background: var(--glass-bg);
+			backdrop-filter: var(--glass-blur);
+			-webkit-backdrop-filter: var(--glass-blur);
 		}
 
 		.about-photo {
@@ -53,6 +41,7 @@ const pageDescription =
 			display: block;
 			object-fit: cover;
 			object-position: center 28%;
+			border-radius: 0;
 		}
 
 		/* Content Sections */
@@ -61,89 +50,33 @@ const pageDescription =
 		}
 
 		.section-header {
-			display: flex;
-			justify-content: space-between;
-			align-items: baseline;
 			margin-bottom: 1.25rem;
-			border-bottom: 2px solid var(--border-color);
-			padding-bottom: 0.5rem;
 		}
 
-		.section-header h2 {
-			margin: 0;
-			font-size: 1.65rem;
+		.prose-block {
+			background: var(--glass-bg);
+			border: 1px solid var(--glass-border);
+			border-radius: 18px;
+			padding: 1.65rem 1.85rem;
+			box-shadow: var(--box-shadow);
+			backdrop-filter: var(--glass-blur);
+			-webkit-backdrop-filter: var(--glass-blur);
 		}
 
 		.prose-block p {
 			font-size: 1.05rem;
 			line-height: 1.7;
 			color: rgb(var(--gray-dark));
-			margin-bottom: 1.25rem;
+			margin: 0 0 1.25rem 0;
 		}
 
-		/* Call to Action Section */
-		.cta-section {
-			margin-top: 3.5rem;
-			padding-top: 2rem;
-			border-top: 1px solid var(--border-color);
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: space-between;
-			gap: 1rem;
+		.prose-block p:last-child {
+			margin-bottom: 0;
 		}
 
-		.action-buttons {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.75rem;
-		}
-
-		.btn {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.5rem;
-			padding: 0.6rem 1.2rem;
-			border-radius: 8px;
-			font-weight: 700;
-			text-decoration: none;
-			font-size: 0.95rem;
-			transition: background-color 0.2s ease, transform 0.1s ease;
-		}
-
-		.btn-primary {
-			background-color: var(--accent);
-			color: #fff;
-		}
-
-		.btn-primary:hover {
-			background-color: var(--accent-dark);
-			color: #fff;
-		}
-
-		.btn-secondary {
-			background-color: rgb(var(--gray-light));
-			color: rgb(var(--black));
-			border: 1px solid var(--border-color);
-		}
-
-		.btn-secondary:hover {
-			background-color: var(--border-color);
-			color: rgb(var(--black));
-		}
-
-		@media (max-width: 480px) {
-			.page-title {
-				font-size: 2rem;
-			}
-
-			.action-buttons {
-				width: 100%;
-				flex-direction: column;
-			}
-
-			.btn {
-				justify-content: center;
+		@media (max-width: 640px) {
+			.prose-block {
+				padding: 1.25rem;
 			}
 		}
 	</style>
