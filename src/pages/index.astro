@@ -180,7 +180,7 @@ import profilePic from '../assets/profile.jpg';
 	<div class="hero-banner-container">
 		<Image
 			src={mainBanner}
-			alt="Ben Weston - Enterprise Linux · Systems & DevEx · Cloud Architecture"
+			alt={`${SITE_TITLE} - ${SITE_SUBTITLE}`}
 			class="hero-banner"
 			loading="eager"
 		/>
@@ -198,10 +198,10 @@ import profilePic from '../assets/profile.jpg';
 		<h1 class="hero-title">Ben Weston</h1>
 		<div class="hero-subtitle">{SITE_SUBTITLE}</div>
 		<p class="hero-bio">
-			Welcome! I am an engineer with a passion for enterprise Linux architecture, systems
-			engineering, developer productivity tooling, and cloud infrastructure. Here you will find
-			information about projects I'm working on, schematics, infrastructure sandbox experiments,
-			and eventually I hope to add system administration guides.
+			Welcome! I am an engineer focused on the full stack of modern AI development: from mastering
+			shell and Python as core enabling skills, to building machine learning and mathematical
+			foundations, to local GPU compute and frontier agentic engineering. Here you'll find active
+			projects, architecture schematics, and sandbox experiments.
 		</p>
 		<div class="action-buttons">
 			<a
@@ -230,42 +230,10 @@ import profilePic from '../assets/profile.jpg';
 		<div class="grid-cards grid-4x1">
 			<div class="card">
 				<div>
-					<h3>Enterprise Linux & Systems</h3>
+					<h3>Shell, Python & Tooling</h3>
 					<p>
-						Enterprise Linux operations across Red Hat, SUSE, and Debian families, covering
-						system administration, kernel tuning, security hardening, and platform reliability.
-					</p>
-				</div>
-				<ul class="tag-list">
-					<li class="tag">Debian</li>
-					<li class="tag">Hardening</li>
-					<li class="tag">RHEL</li>
-					<li class="tag">SUSE</li>
-				</ul>
-			</div>
-
-			<div class="card">
-				<div>
-					<h3>Virtualisation & Containers</h3>
-					<p>
-						Type-1 and kernel-based hypervisors, container runtimes, and isolated local sandbox
-						environments for rapid systems prototyping and image engineering.
-					</p>
-				</div>
-				<ul class="tag-list">
-					<li class="tag">Docker</li>
-					<li class="tag">KVM</li>
-					<li class="tag">Podman</li>
-					<li class="tag">Proxmox</li>
-				</ul>
-			</div>
-
-			<div class="card">
-				<div>
-					<h3>Software & DevEx (dx-*)</h3>
-					<p>
-						Developer experience tooling, Python systems utilities, robust Bash scripting, and
-						automated trunk-based CI/CD pipelines that eliminate daily toil.
+						Mastering Bash, shell languages, and Python as core enabling skills to build fast,
+						reproducible environments, custom CLI utilities, and automated workflows.
 					</p>
 				</div>
 				<ul class="tag-list">
@@ -273,22 +241,60 @@ import profilePic from '../assets/profile.jpg';
 					<li class="tag">Bash & Shell</li>
 					<li class="tag">CI/CD</li>
 					<li class="tag">Python</li>
+					<li class="tag">Tooling</li>
 				</ul>
 			</div>
 
 			<div class="card">
 				<div>
-					<h3>Cloud & Architecture</h3>
+					<h3>Machine Learning & Foundations</h3>
 					<p>
-						Designing resilient, cost-conscious platform architectures across Google Cloud with
-						Infrastructure as Code, containerised services, and edge CDN delivery.
+						Moving beyond black-box AI by building mathematical foundations across linear algebra,
+						multivariable calculus, probability, statistics, and optimisation, alongside hands-on
+						work with Jupyter, NumPy, pandas, Matplotlib, Scikit-learn, and PyTorch.
 					</p>
 				</div>
 				<ul class="tag-list">
-					<li class="tag">Edge CDN</li>
-					<li class="tag">Google Cloud</li>
-					<li class="tag">IaC</li>
-					<li class="tag">Terraform</li>
+					<li class="tag">Data Science</li>
+					<li class="tag">Deep Learning</li>
+					<li class="tag">Jupyter</li>
+					<li class="tag">PyTorch</li>
+					<li class="tag">Scikit-learn</li>
+				</ul>
+			</div>
+
+			<div class="card">
+				<div>
+					<h3>Local AI & Compute Architecture</h3>
+					<p>
+						Driving state-of-the-art local agentic workflows with OpenCode and Ollama on NVIDIA
+						RTX Pro GPUs, alongside R&amp;D into an 8-node NVIDIA DGX Spark supercluster over a
+						200G/400G MikroTik QSFP-DD fabric.
+					</p>
+				</div>
+				<ul class="tag-list">
+					<li class="tag">200G/400G</li>
+					<li class="tag">DGX Spark</li>
+					<li class="tag">NVIDIA</li>
+					<li class="tag">Ollama</li>
+					<li class="tag">OpenCode</li>
+				</ul>
+			</div>
+
+			<div class="card">
+				<div>
+					<h3>Frontier Agentic Engineering</h3>
+					<p>
+						Pairing agentic development harnesses with the latest frontier models to design
+						complex systems architectures, prototype rapidly, and ship production software.
+					</p>
+				</div>
+				<ul class="tag-list">
+					<li class="tag">Agentic AI</li>
+					<li class="tag">Architecture</li>
+					<li class="tag">Frontier Models</li>
+					<li class="tag">Harnesses</li>
+					<li class="tag">Workflows</li>
 				</ul>
 			</div>
 		</div>
@@ -307,17 +313,41 @@ import profilePic from '../assets/profile.jpg';
 				style="text-decoration: none;"
 			>
 				<div>
-					<h3>Personal Portfolio (app-portfolio) ↗</h3>
+					<h3>Personal Portfolio ↗</h3>
 					<p>
-						Zero-JS static portfolio engineered with Astro 5, deployed globally across Google
+						Zero-JS static portfolio engineered with Astro, deployed globally across Google
 						Cloud's Edge CDN via Firebase Multisite with automated trunk-based CI/CD.
 					</p>
 				</div>
 				<ul class="tag-list">
 					<li class="tag">Astro</li>
+					<li class="tag">Edge CDN</li>
 					<li class="tag">Firebase Hosting</li>
 					<li class="tag">GitHub Actions</li>
 					<li class="tag">Google Cloud</li>
+				</ul>
+			</a>
+
+			<a
+				href="https://github.com/benweston/system-health-checks"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="card"
+				style="text-decoration: none;"
+			>
+				<div>
+					<h3>System Health Checks ↗</h3>
+					<p>
+						Automated bare-metal diagnostic shell scripts and agentic forensic playbooks capturing
+						kernel, firmware, PCIe, NVIDIA GPU, and NVMe RAID1 telemetry into immutable reports.
+					</p>
+				</div>
+				<ul class="tag-list">
+					<li class="tag">Bash & Shell</li>
+					<li class="tag">Diagnostics</li>
+					<li class="tag">Forensics</li>
+					<li class="tag">ShellCheck</li>
+					<li class="tag">Telemetry</li>
 				</ul>
 			</a>
 
@@ -336,32 +366,11 @@ import profilePic from '../assets/profile.jpg';
 					</p>
 				</div>
 				<ul class="tag-list">
-					<li class="tag">DevEx</li>
+					<li class="tag">Ligatures</li>
 					<li class="tag">Monospace</li>
 					<li class="tag">Sublime Text</li>
+					<li class="tag">Tooling</li>
 					<li class="tag">Typography</li>
-				</ul>
-			</a>
-
-			<a
-				href="https://github.com/benweston/cloud-sandbox"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="card"
-				style="text-decoration: none;"
-			>
-				<div>
-					<h3>Cloud Sandbox ↗</h3>
-					<p>
-						Ephemeral cloud infrastructure and sandboxed environments for rapid
-						experimentation, architecture prototyping, and automated provisioning.
-					</p>
-				</div>
-				<ul class="tag-list">
-					<li class="tag">Google Cloud</li>
-					<li class="tag">IaC</li>
-					<li class="tag">Sandbox</li>
-					<li class="tag">Terraform</li>
 				</ul>
 			</a>
 		</div>
