@@ -1,28 +1,29 @@
 # App Portfolio (`benweston.site`) - Agent Instructions & Project Context
 
 ## Project Overview
-This repository contains the source code for Ben Weston's personal website and engineering portfolio at [benweston.site](https://benweston.site/). The site showcases enterprise Linux architecture, systems engineering, developer productivity tooling, and cloud infrastructure.
+This repository contains the source code for Ben Weston's personal website and engineering portfolio at [benweston.site](https://benweston.site/). The site showcases shell and Python mastery, machine learning and mathematical foundations, local AI compute architecture, and frontier agentic engineering.   
 
 ---
 
-## Core Engineering Pillars & Workflow Chain
+## Core Engineering Focus & Stack Progression
 
-Content and profile cards follow a defined three-tier workflow order:
-1. **Linux & Systems:** Enterprise Linux operations across Red Hat, SUSE, and Debian families (and their derivatives), covering system administration, automation scripting, security hardening, and performance monitoring.
-2. **Software & DX:** Workstation/developer tooling (`dx-*`), automated CI/CD pipelines, robust Bash & shell scripting for workflow automation, and Python for systems and software development.
-3. **Cloud & Architecture:** Designing resilient, cost-conscious solutions across Google Cloud, Infrastructure as Code with Terraform, containerised services (Docker), and edge delivery.
+Content and profile cards follow a defined four-layer progression:   
+1. **Shell, Python & Tooling:** Mastering Bash, shell languages, and Python as core enabling skills to build fast, reproducible environments, custom CLI utilities, and automated workflows.   
+2. **Machine Learning & Foundations:** Building mathematical foundations across linear algebra, multivariable calculus, probability, statistics, and optimisation, alongside hands-on work with Jupyter, NumPy, pandas, Matplotlib, Scikit-learn, and PyTorch.   
+3. **Local AI & Compute Architecture:** State-of-the-art local agentic workflows with OpenCode and Ollama on NVIDIA RTX Pro GPUs, alongside hardware R&D into multi-node NVIDIA DGX Spark clusters over 200G/400G MikroTik QSFP-DD fabrics.   
+4. **Frontier Agentic Engineering:** Pairing agentic development harnesses with the latest frontier models for complex systems architecture, rapid prototyping, and software delivery.   
 
 > [!NOTE]
-> **Stack Scope:** TypeScript is utilised strictly as internal tooling for Astro's static type-checking and component props. It is **not** part of Ben's highlighted personal engineering stack. Do not feature TypeScript in copy, skills lists, or portfolio cards.
+> **Stack Scope:** TypeScript is utilised strictly as internal tooling for Astro's static type-checking and component props. It is **not** part of Ben's highlighted personal engineering stack. Do not feature TypeScript in copy, skills lists, or portfolio cards. Also retire legacy Linux system administration and `DevEx` branding from personal-identity copy (historical employment records on `/experience` remain factual).   
 
 ---
 
 ## Technology Stack & Architecture
 
-- **Framework:** [Astro](https://astro.build/) (v5.x)
-  - Content Collections for type-safe Markdown (`.md`) and MDX (`.mdx`) authoring.
-  - Zero-JS by default for maximum performance, SEO, and accessibility.
-  - Scoped styling with Atkinson Hyperlegible typography and dark/light theme switching.
+- **Framework:** [Astro](https://astro.build/) (v7.x)   
+  - Content Collections for type-safe Markdown (`.md`) and MDX (`.mdx`) authoring.   
+  - Zero-JS by default for maximum performance, SEO, and accessibility.   
+  - Smoked-graphite Liquidglass styling with Atkinson Hyperlegible typography, amber/orange accents, dark-mode default, and light/dark theme switching.   
 - **Runtime & Package Manager:** Node.js (>=22.23.4) with `npm`.
 - **Hosting & Infrastructure:** Google Cloud via **Firebase Hosting**.
   - Deployed to Google's Global Edge CDN with zero server runtime overhead.
@@ -52,7 +53,7 @@ app-portfolio/
 │   ├── components/         # Reusable Astro UI components (Header, Footer, BaseHead, ThemeToggle)
 │   ├── content/            # Content Collections directory
 │   ├── layouts/            # Shared page layout templates (PageLayout.astro)
-│   ├── pages/              # File-based routing (index.astro, about.astro, experience.astro, projects.astro)
+│   ├── pages/              # File-based routing (index.astro, about.astro, experience.astro)
 │   ├── styles/             # Global stylesheets (global.css)
 │   ├── consts.ts           # Site-wide constants (SITE_TITLE, SITE_SUBTITLE, SITE_DESCRIPTION)
 │   └── content.config.ts   # Schema definitions for content collections
@@ -183,7 +184,7 @@ All commit messages in this repository MUST strictly follow the [Conventional Co
 ### Formatting Rules
 
 - **Header Format:** Keep the summary concise (aim for `<= 72` characters), use imperative lowercase mood, and omit a trailing full stop (e.g. `feat(ui): add floating glass header`).   
-- **Scopes:** Use concise lowercase scopes reflecting the affected area where helpful (e.g. `ui`, `assets`, `deps`, `release`, `ci`, `wiki`, `about`, `experience`, `projects`).   
+- **Scopes:** Use concise lowercase scopes reflecting the affected area where helpful (e.g. `ui`, `assets`, `deps`, `release`, `ci`, `wiki`, `about`, `experience`, `home`).   
 - **Breaking Changes:** Correlate with `MAJOR` in SemVer. Mark breaking changes with `!` before the colon (e.g. `refactor(ui)!: drop legacy layout`) and/or a `BREAKING CHANGE: <description>` footer.   
 - **Body & Footers:** Separate optional multi-line bodies and trailers from the header with a blank line. Never include issue-closing trailers (e.g. `Closes #12`) without explicit prior user consent.   
 
@@ -218,7 +219,7 @@ When cutting a release (standardised on the [sublime-font-checks](https://github
 
 - **Git, Deployment & Ticket Closure Consent (CRITICAL):** Agents **must never** execute `git commit`, `git push`, `git tag`, `firebase deploy`, or close GitHub issues (including using `closes #<n>` in commit messages) without explicit prior instruction and consent from the user for that specific action. Because pushing to `main` automatically deploys to `stage.benweston.site` (and pushing `v*` tags deploys to `benweston.site`), all work must remain in the local working tree unless the user explicitly asks to commit, push, or deploy, and tickets remain open until signed off on live.   
 - **Conventional Commits:** All proposed or executed commit messages MUST conform to the [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) specification defined in this document.   
-- **Language & Locale:** Standardise on British English (en-GB) for all copy, documentation, and user-facing text (e.g. *optimised*, *containerised*, *virtualisation*, *colour*). Document root must set `<html lang="en-GB">`.
+- **Language & Locale:** Standardise on British English (en-GB) for all copy, documentation, and user-facing text (e.g. *optimised*, *containerised*, *virtualisation*, *colour*). Avoid em dashes in website copy. Document root must set `<html lang="en-GB">`.   
 - **Google Cloud Naming:** Use "Google Cloud", never "Google Cloud Platform" or "GCP".
 - **Semantic & Accessible HTML:** Adhere to WCAG 2.1 AA accessibility guidelines. Use semantic tags (`<header>`, `<main>`, `<article>`, `<nav>`, `<aside>`, `<footer>`). Ensure high contrast and appropriate `alt` attributes.
 - **Content Collections Integrity:** New content collections in `src/content/` must satisfy schemas defined in `src/content.config.ts`.

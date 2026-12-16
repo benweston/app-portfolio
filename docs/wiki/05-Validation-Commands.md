@@ -1,7 +1,7 @@
 <a href="https://github.com/benweston/app-portfolio">
     <img
         src="https://raw.githubusercontent.com/benweston/app-portfolio/main/assets/banners/main-banner.png"
-        alt="Ben Weston - Enterprise Linux · Systems & DevEx · Cloud Architecture"
+        alt="Ben Weston - Shell & Python · ML & Local AI Compute · Frontier Agentic AI"
         width="880"
     />
 </a>
@@ -95,8 +95,9 @@ for path in "/" "/about" "/experience" "/projects" "/home"; do
   curl -sI "https://benweston.site${path}" | head -n 5
 done
 # Expect:
-# /, /about, /experience, /projects -> HTTP/2 200
+# /, /about, /experience -> HTTP/2 200
 # /home -> HTTP/2 301 (location: /)
+# /projects -> HTTP/2 301 (location: /#projects)
 ```
 
 ## 3. Firebase Multisite CLI Validation

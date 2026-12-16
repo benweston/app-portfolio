@@ -1,7 +1,7 @@
 <a href="https://github.com/benweston/app-portfolio">
     <img
         src="https://raw.githubusercontent.com/benweston/app-portfolio/main/assets/banners/main-banner.png"
-        alt="Ben Weston - Enterprise Linux · Systems & DevEx · Cloud Architecture"
+        alt="Ben Weston - Shell & Python · ML & Local AI Compute · Frontier Agentic AI"
         width="880"
     />
 </a>
@@ -18,9 +18,9 @@
 
 `app-portfolio` is a repository powering a simple static website. It is engineered with a strict focus on:   
 
-- **Zero-JS by Default:** Maximising performance, SEO indexing, and accessibility with [Astro](https://astro.build/) (v5.x).   
-- **Enterprise Engineering Pillars:** Highlighting enterprise Linux systems (Red Hat, SUSE, Debian), developer productivity tooling (`dx-*`), and Google Cloud infrastructure.   
-- **Fast, Accessible Typography:** Self-hosted Atkinson Hyperlegible typeface with zero layout shifts and instant dark/light mode toggling.   
+- **Zero-JS by Default:** Maximising performance, SEO indexing, and accessibility with [Astro](https://astro.build/) (v7.x).   
+- **Core Engineering Focus:** Highlighting shell and Python mastery, machine learning and mathematical foundations, local AI compute architecture, and frontier agentic engineering.   
+- **Liquidglass & Accessible Typography:** Smoked-graphite Liquidglass surfaces with amber accents, self-hosted Atkinson Hyperlegible typeface, zero layout shifts, and dark-mode default with instant dark/light toggling.   
 
 </div>
 
@@ -123,7 +123,7 @@ app-portfolio/
 │   ├── components/         # Reusable Astro UI components (Header, Footer, BaseHead, ThemeToggle)
 │   ├── content/            # Content Collections directory
 │   ├── layouts/            # Shared page layouts (PageLayout.astro)
-│   ├── pages/              # File-based routing (index.astro, about.astro, experience.astro, projects.astro)
+│   ├── pages/              # File-based routing (index.astro, about.astro, experience.astro)
 │   ├── styles/             # Global CSS and CSS variable definitions (global.css)
 │   ├── consts.ts           # Site-wide constants (SITE_TITLE, SITE_SUBTITLE, SITE_DESCRIPTION)
 │   └── content.config.ts   # Schema definitions for content collections
@@ -147,23 +147,22 @@ Site title, header subtitle, and default descriptions are managed in [`src/const
 
 ```typescript
 export const SITE_TITLE = 'Ben Weston';
-export const SITE_SUBTITLE = 'Enterprise Linux · Systems & DevEx · Cloud Architecture';
+export const SITE_SUBTITLE = 'Shell & Python · ML & Local AI Compute · Frontier Agentic AI';
 export const SITE_DESCRIPTION =
 	'Personal portfolio showcasing projects and professional experience.';
 ```
 
 </div>
 
-### Multi-Page Architecture & Core Engineering Pillars
+### Multi-Page Architecture & Core Engineering Focus
 
 <div align="justify">
 
 All routes are wrapped in [`src/layouts/PageLayout.astro`](https://github.com/benweston/app-portfolio/blob/main/src/layouts/PageLayout.astro), which enforces `<html lang="en-GB">`, renders `<BaseHead />`, `<Header />`, and `<Footer />`, and constrains page content within a responsive `1280px` `<main>` container:   
 
-1. **Home (`/` — [`src/pages/index.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/index.astro)):** Hero banner, profile bio, a `4x1` **Core Engineering Focus** grid (*Enterprise Linux & Systems*, *Virtualisation & Containers*, *Software & DevEx (`dx-*`)*, and *Cloud & Architecture*), and **Featured Projects**.   
-2. **About (`/about` — [`src/pages/about.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/about.astro)):** Hero photography, *Early Background*, and *Engineering Journey* narrative sections.   
+1. **Home (`/` — [`src/pages/index.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/index.astro)):** Hero banner, profile bio, a `4x1` **Core Engineering Focus** grid (*Shell, Python & Tooling*, *Machine Learning & Foundations*, *Local AI & Compute Architecture*, and *Frontier Agentic Engineering*), and **Featured Projects**.   
+2. **About (`/about` — [`src/pages/about.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/about.astro)):** Hero photography, *Early Background*, *Engineering Journey*, and *Current Direction* narrative sections.   
 3. **Experience (`/experience` — [`src/pages/experience.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/experience.astro)):** Keele University MSc Computer Science studies and vertical career timelines across Springer Nature and BioMed Central.   
-4. **Projects (`/projects` — [`src/pages/projects.astro`](https://github.com/benweston/app-portfolio/blob/main/src/pages/projects.astro)):** Categorised open-source repository directory structured across the three core engineering pillars (*Linux & Systems*, *Software & DX*, and *Cloud & Architecture*).   
 
 </div>
 
@@ -171,7 +170,7 @@ All routes are wrapped in [`src/layouts/PageLayout.astro`](https://github.com/be
 
 <div align="justify">
 
-- **Global Styles:** Controlled in [`src/styles/global.css`](https://github.com/benweston/app-portfolio/blob/main/src/styles/global.css) using semantic CSS custom properties (`--bg-body`, `--bg-surface`, `--accent`, `--border-color`).   
-- **FOUC Prevention:** [`src/components/BaseHead.astro`](https://github.com/benweston/app-portfolio/blob/main/src/components/BaseHead.astro) executes an inline, blocking script in `<head>` that inspects `localStorage.getItem('theme')` or system `prefers-color-scheme` before DOM rendering, completely eliminating flash of unstyled content.   
+- **Global Styles:** Controlled in [`src/styles/global.css`](https://github.com/benweston/app-portfolio/blob/main/src/styles/global.css) using semantic CSS custom properties (`--bg-body`, `--glass-bg`, `--accent`, `--glass-border`).   
+- **FOUC Prevention:** [`src/components/BaseHead.astro`](https://github.com/benweston/app-portfolio/blob/main/src/components/BaseHead.astro) executes an inline, blocking script in `<head>` that inspects `localStorage.getItem('theme')` (defaulting to `'dark'` for first-time visitors) before DOM rendering, completely eliminating flash of unstyled content.   
 
 </div>

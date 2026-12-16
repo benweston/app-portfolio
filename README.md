@@ -1,7 +1,7 @@
 <a href="https://github.com/benweston/app-portfolio">
     <img
         src="/assets/banners/main-banner.png"
-        alt="Ben Weston - Enterprise Linux · Systems & DevEx · Cloud Architecture"
+        alt="Ben Weston - Shell & Python · ML & Local AI Compute · Frontier Agentic AI"
         width="1100"
         height="217"
         loading="lazy"
@@ -16,7 +16,7 @@
 
 <div align="justify">
 
-> Personal website engineered with [Astro 5](https://astro.build/) for zero-JS runtime performance, deployed globally across Google's Edge CDN via [Firebase Multisite](https://firebase.google.com/docs/hosting/multisites), and maintained through a state-of-the-art agentic pairing harness powered by [Google Antigravity](https://antigravity.google/).   
+> Personal website engineered with [Astro](https://astro.build/) for zero-JS runtime performance, deployed globally across Google's Edge CDN via [Firebase Multisite](https://firebase.google.com/docs/hosting/multisites), and maintained through a state-of-the-art agentic pairing harness powered by [Google Antigravity](https://antigravity.google/).   
 
 </div>
 
