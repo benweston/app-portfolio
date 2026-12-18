@@ -45,6 +45,52 @@ const { title, description, image } = Astro.props;
 			<div class="ambient-sweep ambient-sweep-2"></div>
 			<div class="ambient-sweep ambient-sweep-3"></div>
 			<div class="ambient-glow-amber"></div>
+			<svg
+				class="ambient-ribbons"
+				viewBox="0 0 1600 1000"
+				preserveAspectRatio="xMidYMid slice"
+				focusable="false"
+			>
+				<defs>
+					<linearGradient id="ribbon-fill-a" x1="0%" y1="0%" x2="100%" y2="100%">
+						<stop offset="0%" stop-color="var(--ribbon-stop-1)" />
+						<stop offset="48%" stop-color="var(--ribbon-stop-2)" />
+						<stop offset="100%" stop-color="var(--ribbon-stop-3)" />
+					</linearGradient>
+					<linearGradient id="ribbon-fill-b" x1="100%" y1="0%" x2="0%" y2="100%">
+						<stop offset="0%" stop-color="var(--ribbon-stop-2)" />
+						<stop offset="52%" stop-color="var(--ribbon-stop-1)" />
+						<stop offset="100%" stop-color="var(--ribbon-stop-3)" />
+					</linearGradient>
+					<linearGradient id="ribbon-stroke-a" x1="0%" y1="0%" x2="100%" y2="0%">
+						<stop offset="0%" stop-color="transparent" />
+						<stop offset="32%" stop-color="var(--ribbon-edge)" />
+						<stop offset="70%" stop-color="var(--ribbon-edge)" />
+						<stop offset="100%" stop-color="transparent" />
+					</linearGradient>
+				</defs>
+				<path
+					d="M -120 140 C 260 -20, 560 440, 960 220 C 1260 55, 1460 150, 1740 40 L 1740 200 C 1440 310, 1240 215, 950 385 C 550 615, 240 150, -120 310 Z"
+					fill="url(#ribbon-fill-a)"
+				/>
+				<path
+					d="M -120 140 C 260 -20, 560 440, 960 220 C 1260 55, 1460 150, 1740 40"
+					fill="none"
+					stroke="url(#ribbon-stroke-a)"
+					stroke-width="1.5"
+				/>
+				<path
+					d="M -100 680 C 240 500, 620 820, 1040 560 C 1320 385, 1500 500, 1740 360 L 1740 520 C 1490 660, 1300 545, 1020 715 C 610 965, 230 655, -100 835 Z"
+					fill="url(#ribbon-fill-b)"
+				/>
+				<path
+					d="M -100 680 C 240 500, 620 820, 1040 560 C 1320 385, 1500 500, 1740 360"
+					fill="none"
+					stroke="url(#ribbon-stroke-a)"
+					stroke-width="1.25"
+				/>
+			</svg>
+			<div class="ambient-grid"></div>
 		</div>
 		<Header />
 		<main>
