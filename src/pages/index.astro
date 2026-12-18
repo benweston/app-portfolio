@@ -87,8 +87,10 @@ import profilePic from '../assets/profile.jpg';
 		}
 
 		.card {
-			background: var(--glass-bg);
-			border: 1px solid var(--glass-border);
+			position: relative;
+			overflow: hidden;
+			background: var(--glass-glaze), var(--glass-bg);
+			border: 0;
 			border-radius: 16px;
 			padding: 1.35rem;
 			box-shadow: var(--box-shadow);
@@ -97,19 +99,88 @@ import profilePic from '../assets/profile.jpg';
 			transition:
 				transform 0.18s ease,
 				box-shadow 0.2s ease,
-				border-color 0.2s ease,
 				background 0.2s ease;
 			display: flex;
 			flex-direction: column;
 			justify-content: space-between;
 		}
 
+		/* Directional specular bevel rim matching Header */
+		.card::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			padding: 1px;
+			background: var(--glass-rim-gradient);
+			-webkit-mask:
+				linear-gradient(#000 0 0) content-box,
+				linear-gradient(#000 0 0);
+			-webkit-mask-composite: xor;
+			mask:
+				linear-gradient(#000 0 0) content-box,
+				linear-gradient(#000 0 0);
+			mask-composite: exclude;
+			pointer-events: none;
+			z-index: 2;
+		}
+
+		.card > * {
+			position: relative;
+			z-index: 1;
+		}
+
 		.card:hover,
 		.card:focus-visible {
 			transform: translateY(-3px);
-			background: var(--glass-bg-hover);
+			background: var(--glass-glaze-hover), var(--glass-bg-hover);
 			box-shadow: var(--box-shadow-hover);
-			border-color: var(--glass-border-hover);
+		}
+
+		.card:hover::before,
+		.card:focus-visible::before {
+			background: var(--glass-rim-hover);
+		}
+
+		/* One-shot diagonal hover light sweep strictly on interactive project cards */
+		a.card::after {
+			content: '';
+			position: absolute;
+			top: -20%;
+			bottom: -20%;
+			left: 0;
+			width: 56%;
+			background: var(--glass-sweep);
+			opacity: 0;
+			transform: translateX(-140%) skewX(-22deg);
+			pointer-events: none;
+			z-index: 2;
+		}
+
+		a.card:hover::after,
+		a.card:focus-visible::after {
+			animation: glass-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			a.card:hover::after,
+			a.card:focus-visible::after {
+				animation: none;
+			}
+		}
+
+		@media (prefers-reduced-transparency: reduce) {
+			.card {
+				border: 1px solid var(--glass-border);
+			}
+			.card:hover,
+			.card:focus-visible {
+				border-color: var(--glass-border-hover);
+			}
+			.card::before,
+			a.card::after {
+				display: none;
+			}
 		}
 
 		.card h3 {
