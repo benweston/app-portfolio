@@ -10,7 +10,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test:build": "node --test tests/build.test.mjs",
+    "test:e2e": "playwright test",
+    "test:lighthouse": "node scripts/run-lighthouse.mjs",
+    "test:smoke": "bash scripts/smoke-check.sh",
+    "test": "npm run test:build && npm run test:e2e && npm run test:lighthouse"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
@@ -21,6 +27,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
     "firebase-tools": "^15.33.0",
     "typescript": "^6.0.3"
   }

@@ -197,3 +197,6 @@ client_secret*.json
 .idea/
 coverage/
 .nyc_output/
+playwright-report/
+test-results/
+.lighthouseci/

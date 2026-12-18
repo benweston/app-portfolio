@@ -36,6 +36,9 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Run build-output contract tests
+        run: npm run test:build
+
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
@@ -43,3 +46,6 @@ jobs:
 
       - name: Deploy to Firebase Staging
         run: npx firebase deploy --only hosting:stage
+
+      - name: Run staging post-deploy smoke checks
+        run: bash scripts/smoke-check.sh https://stage.benweston.site
