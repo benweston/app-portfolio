@@ -8,15 +8,16 @@ interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	noindex?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en-GB">
 	<head>
-		<BaseHead title={title} description={description} image={image} />
+		<BaseHead title={title} description={description} image={image} noindex={noindex} />
 		<style>
 			main {
 				width: 1280px;
@@ -40,6 +41,7 @@ const { title, description, image } = Astro.props;
 		</style>
 	</head>
 	<body>
+		<a class="skip-link" href="#main-content">Skip to main content</a>
 		<div class="ambient-backdrop" aria-hidden="true">
 			<div class="ambient-sweep ambient-sweep-1"></div>
 			<div class="ambient-sweep ambient-sweep-2"></div>
@@ -158,7 +160,7 @@ const { title, description, image } = Astro.props;
 			<div class="ambient-grid"></div>
 		</div>
 		<Header />
-		<main>
+		<main id="main-content" tabindex="-1">
 			<slot />
 		</main>
 		<Footer />

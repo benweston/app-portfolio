@@ -43,6 +43,16 @@ npm run preview
 # Serves dist/ at http://localhost:4321
 ```
 
+### Run Automated Test Suites
+
+```bash
+npm run test:build       # Zero-dependency build-output, SEO, CSS, and Firebase config contracts
+npm run test:e2e         # Playwright desktop/mobile E2E, theme, reduced-motion, and WCAG 2.1 AA audits
+npm run test:lighthouse  # Lighthouse CI Performance, Accessibility, Best Practices, and SEO budgets
+npm test                 # Run all local automated suites sequentially
+npm run test:smoke -- https://benweston.site  # Post-deploy live route, 301 redirect, and security header checks
+```
+
 ## 2. DNS & Edge CDN Validation
 
 ### Validate Staging DNS Resolution

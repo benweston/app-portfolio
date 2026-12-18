@@ -87,47 +87,10 @@ import profilePic from '../assets/profile.jpg';
 		}
 
 		.card {
-			position: relative;
-			overflow: hidden;
-			background: var(--glass-glaze), var(--glass-bg);
-			border: 0;
-			border-radius: 16px;
 			padding: 1.35rem;
-			box-shadow: var(--box-shadow);
-			backdrop-filter: var(--glass-blur);
-			-webkit-backdrop-filter: var(--glass-blur);
-			transition:
-				transform 0.18s ease,
-				box-shadow 0.2s ease,
-				background 0.2s ease;
 			display: flex;
 			flex-direction: column;
 			justify-content: space-between;
-		}
-
-		/* Directional specular bevel rim matching Header */
-		.card::before {
-			content: '';
-			position: absolute;
-			inset: 0;
-			border-radius: inherit;
-			padding: 1px;
-			background: var(--glass-rim-gradient);
-			-webkit-mask:
-				linear-gradient(#000 0 0) content-box,
-				linear-gradient(#000 0 0);
-			-webkit-mask-composite: xor;
-			mask:
-				linear-gradient(#000 0 0) content-box,
-				linear-gradient(#000 0 0);
-			mask-composite: exclude;
-			pointer-events: none;
-			z-index: 2;
-		}
-
-		.card > * {
-			position: relative;
-			z-index: 1;
 		}
 
 		.card:hover,
@@ -170,14 +133,10 @@ import profilePic from '../assets/profile.jpg';
 		}
 
 		@media (prefers-reduced-transparency: reduce) {
-			.card {
-				border: 1px solid var(--glass-border);
-			}
 			.card:hover,
 			.card:focus-visible {
 				border-color: var(--glass-border-hover);
 			}
-			.card::before,
 			a.card::after {
 				display: none;
 			}
@@ -303,7 +262,7 @@ import profilePic from '../assets/profile.jpg';
 			<h2>Core Engineering Focus</h2>
 		</div>
 		<div class="grid-cards grid-4x1">
-			<div class="card">
+			<div class="glass-panel card">
 				<div>
 					<h3>Shell, Python & Tooling</h3>
 					<p>
@@ -320,7 +279,7 @@ import profilePic from '../assets/profile.jpg';
 				</ul>
 			</div>
 
-			<div class="card">
+			<div class="glass-panel card">
 				<div>
 					<h3>Machine Learning & Foundations</h3>
 					<p>
@@ -338,7 +297,7 @@ import profilePic from '../assets/profile.jpg';
 				</ul>
 			</div>
 
-			<div class="card">
+			<div class="glass-panel card">
 				<div>
 					<h3>Local AI & Compute Architecture</h3>
 					<p>
@@ -356,7 +315,7 @@ import profilePic from '../assets/profile.jpg';
 				</ul>
 			</div>
 
-			<div class="card">
+			<div class="glass-panel card">
 				<div>
 					<h3>Frontier Agentic Engineering</h3>
 					<p>
@@ -384,7 +343,7 @@ import profilePic from '../assets/profile.jpg';
 				href="https://github.com/ingotadp"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="card"
+				class="glass-panel card"
 				style="text-decoration: none;"
 			>
 				<div>
@@ -408,7 +367,7 @@ import profilePic from '../assets/profile.jpg';
 				href="https://github.com/benweston/system-health-checks"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="card"
+				class="glass-panel card"
 				style="text-decoration: none;"
 			>
 				<div>
@@ -431,7 +390,7 @@ import profilePic from '../assets/profile.jpg';
 				href="https://github.com/benweston/app-portfolio"
 				target="_blank"
 				rel="noopener noreferrer"
-				class="card"
+				class="glass-panel card"
 				style="text-decoration: none;"
 			>
 				<div>

@@ -50,6 +50,7 @@
 npm install     # Install dependencies
 npm run dev     # Launch local development server at http://localhost:4321
 npm run build   # Build production static assets into dist/
+npm test        # Run build contracts, Playwright E2E/WCAG 2.1 AA, and Lighthouse CI
 ```
 
 </div>

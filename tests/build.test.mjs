@@ -22,6 +22,8 @@ const REDIRECT_PAGES = [
 ];
 
 const REQUIRED_STATIC_FILES = [
+	'404.html',
+	'robots.txt',
 	'sitemap-index.xml',
 	'sitemap-0.xml',
 	'favicon.svg',
@@ -75,6 +77,22 @@ test('dist/ output directory and core static assets exist', () => {
 			`Expected sitemap-0.xml to include ${expectedCanonical}`,
 		);
 	}
+
+	const robots = readDistFile('robots.txt');
+	assert.match(robots, /^User-agent:\s*\*/m, 'robots.txt must define User-agent: *');
+	assert.ok(
+		robots.includes('Sitemap: https://benweston.site/sitemap-index.xml'),
+		'robots.txt must declare sitemap-index.xml',
+	);
+
+	const notFoundHtml = readDistFile('404.html');
+	assert.match(notFoundHtml, /<html\b[^>]*\blang="en-GB"/i, '404.html must set lang="en-GB"');
+	assert.match(
+		notFoundHtml,
+		/<meta\b[^>]*\bname="robots"[^>]*\bcontent="noindex"/i,
+		'404.html must set noindex meta tag',
+	);
+	assert.equal((notFoundHtml.match(/<h1\b/gi) ?? []).length, 1, '404.html must have one <h1>');
 });
 
 for (const { route, file, expectedCanonical } of MAIN_PAGES) {
@@ -86,10 +104,25 @@ for (const { route, file, expectedCanonical } of MAIN_PAGES) {
 
 		// Locale & document structure
 		assert.match(html, /<html\b[^>]*\blang="en-GB"/i, `${route} must set lang="en-GB"`);
+		assert.match(html, /<a\b[^>]*class="skip-link"[^>]*href="#main-content"/i, `${route} must include skip-to-content link`);
 		assert.match(html, /<header\b/i, `${route} must include semantic <header>`);
 		assert.match(html, /<nav\b/i, `${route} must include semantic <nav>`);
-		assert.match(html, /<main\b/i, `${route} must include semantic <main>`);
+		assert.match(html, /<main\b[^>]*\bid="main-content"/i, `${route} must include <main id="main-content">`);
 		assert.match(html, /<footer\b/i, `${route} must include semantic <footer>`);
+
+		// Structured data (JSON-LD)
+		const jsonLdMatch = html.match(
+			/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i,
+		);
+		assert.ok(jsonLdMatch, `${route} missing JSON-LD structured data`);
+		const jsonLd = JSON.parse(jsonLdMatch[1]);
+		assert.equal(jsonLd['@context'], 'https://schema.org');
+		assert.ok(
+			Array.isArray(jsonLd['@graph']) &&
+				jsonLd['@graph'].some((item) => item['@type'] === 'WebSite') &&
+				jsonLd['@graph'].some((item) => item['@type'] === 'Person'),
+			`${route} JSON-LD must define WebSite and Person entities`,
+		);
 
 		// Exactly one <h1> per page
 		const h1Matches = html.match(/<h1\b/gi) ?? [];
@@ -174,6 +207,29 @@ test('redirect pages and firebase.json multisite config match', () => {
 				`firebase.json target "${targetName}" missing 301 redirect ${route} -> ${destination}`,
 			);
 		}
+
+		// Security & immutable asset caching headers
+		const globalHeaders = site.headers?.find((h) => h.source === '**')?.headers ?? [];
+		for (const key of [
+			'Content-Security-Policy',
+			'X-Content-Type-Options',
+			'X-Frame-Options',
+			'Referrer-Policy',
+			'Permissions-Policy',
+		]) {
+			assert.ok(
+				globalHeaders.some((h) => h.key === key && h.value.length > 0),
+				`firebase.json target "${targetName}" missing global security header ${key}`,
+			);
+		}
+
+		const astroCacheHeaders = site.headers?.find((h) => h.source === '/_astro/**')?.headers ?? [];
+		assert.ok(
+			astroCacheHeaders.some(
+				(h) => h.key === 'Cache-Control' && h.value.includes('immutable'),
+			),
+			`firebase.json target "${targetName}" missing immutable Cache-Control for /_astro/**`,
+		);
 	}
 });
 

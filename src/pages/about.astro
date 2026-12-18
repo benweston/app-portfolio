@@ -54,42 +54,8 @@ const pageDescription =
 		}
 
 		.prose-block {
-			position: relative;
-			overflow: hidden;
-			background: var(--glass-glaze), var(--glass-bg);
-			border: 0;
 			border-radius: 18px;
 			padding: 1.65rem 1.85rem;
-			box-shadow: var(--box-shadow);
-			backdrop-filter: var(--glass-blur);
-			-webkit-backdrop-filter: var(--glass-blur);
-		}
-
-		.prose-block::before {
-			content: '';
-			position: absolute;
-			inset: 0;
-			border-radius: inherit;
-			padding: 1px;
-			background: var(--glass-rim-gradient);
-			-webkit-mask:
-				linear-gradient(#000 0 0) content-box,
-				linear-gradient(#000 0 0);
-			-webkit-mask-composite: xor;
-			mask:
-				linear-gradient(#000 0 0) content-box,
-				linear-gradient(#000 0 0);
-			mask-composite: exclude;
-			pointer-events: none;
-		}
-
-		@media (prefers-reduced-transparency: reduce) {
-			.prose-block {
-				border: 1px solid var(--glass-border);
-			}
-			.prose-block::before {
-				display: none;
-			}
 		}
 
 		.prose-block p {
@@ -131,7 +97,7 @@ const pageDescription =
 		<div class="section-header">
 			<h2 id="early-background-heading">Early Background</h2>
 		</div>
-		<div class="prose-block">
+		<div class="glass-panel prose-block">
 			<p>
 				My passion for technology started in early childhood, when I bought a 2nd hand <a
 					href="https://en.wikipedia.org/wiki/ZX_Spectrum"
@@ -169,7 +135,7 @@ const pageDescription =
 		<div class="section-header">
 			<h2 id="journey-heading">Engineering Journey</h2>
 		</div>
-		<div class="prose-block">
+		<div class="glass-panel prose-block">
 			<p>
 				In October 2008 I got my first big break in tech: I landed the position of Technical Support
 				Engineer at <a
@@ -200,7 +166,7 @@ const pageDescription =
 		<div class="section-header">
 			<h2 id="current-direction-heading">Current Direction</h2>
 		</div>
-		<div class="prose-block">
+		<div class="glass-panel prose-block">
 			<p>
 				My focus has evolved toward the full stack of modern AI engineering. Rather than treating
 				models as black boxes, I am strengthening shell and <a

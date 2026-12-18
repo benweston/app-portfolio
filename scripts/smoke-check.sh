@@ -41,18 +41,31 @@ check_status() {
 	failures=$(( failures + 1 ))
 }
 
-check_hsts() {
+check_security_headers() {
 	if [[ "$BASE_URL" != https://* ]]; then
 		return 0
 	fi
 	local headers
 	headers="$(curl -sSI --max-time 15 "${BASE_URL}/" | tr -d '\r' || true)"
-	if printf '%s\n' "$headers" | grep -qi '^strict-transport-security:'; then
-		printf 'PASS  %s/ -> strict-transport-security header present\n' "$BASE_URL"
-	else
-		printf 'FAIL  %s/ -> missing strict-transport-security header\n' "$BASE_URL" >&2
-		failures=$(( failures + 1 ))
-	fi
+
+	local required_headers=(
+		"strict-transport-security"
+		"content-security-policy"
+		"x-content-type-options"
+		"x-frame-options"
+		"referrer-policy"
+		"permissions-policy"
+	)
+
+	local header
+	for header in "${required_headers[@]}"; do
+		if printf '%s\n' "$headers" | grep -qi "^${header}:"; then
+			printf 'PASS  %s/ -> %s header present\n' "$BASE_URL" "$header"
+		else
+			printf 'FAIL  %s/ -> missing %s header\n' "$BASE_URL" "$header" >&2
+			failures=$(( failures + 1 ))
+		fi
+	done
 }
 
 printf 'Running post-deploy smoke checks against %s\n' "$BASE_URL"
@@ -60,10 +73,11 @@ printf 'Running post-deploy smoke checks against %s\n' "$BASE_URL"
 check_status "/" "200"
 check_status "/about" "200"
 check_status "/experience" "200"
+check_status "/robots.txt" "200"
 check_status "/sitemap-index.xml" "200"
 check_status "/home" "301" "/"
 check_status "/projects" "301" "/#projects"
-check_hsts
+check_security_headers
 
 if (( failures > 0 )); then
 	printf 'Smoke check failed with %d error(s).\n' "$failures" >&2

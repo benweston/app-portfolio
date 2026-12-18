@@ -32,12 +32,19 @@ for (const route of ROUTES) {
 		const response = await page.goto(route, { waitUntil: 'networkidle' });
 		expect(response?.status(), `${route} should return HTTP 200`).toBe(200);
 
-		// Verify core landmarks and heading
+		// Verify core landmarks, clean heading hierarchy, and skip link
+		await expect(page.locator('a.skip-link[href="#main-content"]')).toBeAttached();
 		await expect(page.locator('header')).toBeVisible();
-		await expect(page.locator('main')).toBeVisible();
+		await expect(page.locator('header h1, header h2')).toHaveCount(0);
+		await expect(page.locator('main#main-content')).toBeVisible();
 		await expect(page.locator('footer')).toBeVisible();
 		await expect(page.locator('h1')).toHaveCount(1);
 		await expect(page.locator('h1')).toBeVisible();
+
+		const firstHeadingTag = await page.evaluate(
+			() => document.querySelector('h1, h2, h3, h4, h5, h6')?.tagName ?? null,
+		);
+		expect(firstHeadingTag, `${route} heading outline should begin with H1`).toBe('H1');
 
 		// Verify every rendered <img> loaded cleanly
 		const brokenImages = await page.evaluate(() =>
@@ -166,4 +173,16 @@ test('scroll-driven backdrop animations activate by default and respect prefers-
 	expect(reducedStyles.glowName).toBe('none');
 	expect(reducedStyles.signalName).toBe('none');
 	expect(Number(reducedStyles.signalOpacity)).toBe(0);
+});
+
+test('custom 404 page renders cleanly and passes WCAG 2.1 AA', async ({ page }) => {
+	const response = await page.goto('/404', { waitUntil: 'networkidle' });
+	expect(response?.status()).toBe(200);
+	await expect(page.locator('h1')).toContainText('Page not found');
+	await expect(page.locator('a[href="/"].btn-primary')).toBeVisible();
+
+	const results = await new AxeBuilder({ page })
+		.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+		.analyze();
+	expect(results.violations, formatAxeViolations(results.violations)).toEqual([]);
 });

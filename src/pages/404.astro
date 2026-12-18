@@ -1,0 +1,70 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE_TITLE } from '../consts';
+
+const pageTitle = `${SITE_TITLE} | Page Not Found`;
+const pageDescription = 'The requested page could not be found on benweston.site.';
+---
+
+<PageLayout title={pageTitle} description={pageDescription} noindex={true}>
+	<style>
+		.not-found-shell {
+			max-width: 680px;
+			margin: 3.5rem auto 4.5rem;
+			padding: 2.5rem 2.25rem;
+			border-radius: 18px;
+			text-align: left;
+		}
+
+		.not-found-code {
+			display: inline-block;
+			font-size: 0.85rem;
+			font-weight: 700;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: var(--accent);
+			background: rgba(var(--accent-rgb), 0.14);
+			border: 1px solid rgba(var(--accent-rgb), 0.42);
+			padding: 0.25rem 0.72rem;
+			border-radius: 999px;
+			margin-bottom: 1.1rem;
+		}
+
+		.not-found-shell h1 {
+			font-size: 2.25rem;
+			margin-bottom: 0.75rem;
+			letter-spacing: -0.02em;
+		}
+
+		.not-found-shell p {
+			font-size: 1.05rem;
+			line-height: 1.7;
+			color: rgb(var(--gray-dark));
+			margin: 0 0 1.75rem 0;
+		}
+
+		@media (max-width: 640px) {
+			.not-found-shell {
+				margin: 1.5rem auto 2.5rem;
+				padding: 1.5rem;
+			}
+			.not-found-shell h1 {
+				font-size: 1.8rem;
+			}
+		}
+	</style>
+
+	<section class="glass-panel not-found-shell" aria-labelledby="not-found-heading">
+		<span class="not-found-code">HTTP 404</span>
+		<h1 id="not-found-heading">Page not found</h1>
+		<p>
+			The route you requested does not exist on <code>benweston.site</code>, or it may have moved.
+			Use the links below to head back to the portfolio.
+		</p>
+		<div class="action-buttons">
+			<a href="/" class="btn btn-primary">Return Home</a>
+			<a href="/about" class="btn btn-secondary">About</a>
+			<a href="/experience" class="btn btn-secondary">Experience</a>
+		</div>
+	</section>
+</PageLayout>

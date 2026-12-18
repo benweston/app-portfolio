@@ -5,22 +5,54 @@ import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../../assets/banners/main-banner.png';
 import { Font, getImage } from 'astro:assets';
+import { SITE_DESCRIPTION, SITE_SUBTITLE, SITE_TITLE } from '../consts';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, image = FallbackImage, noindex = false } = Astro.props;
 const ogImage = await getImage({ src: image, width: 1200, format: 'png' });
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': 'https://benweston.site/#website',
+			url: 'https://benweston.site/',
+			name: SITE_TITLE,
+			description: SITE_DESCRIPTION,
+			inLanguage: 'en-GB',
+			publisher: {
+				'@id': 'https://benweston.site/#person',
+			},
+		},
+		{
+			'@type': 'Person',
+			'@id': 'https://benweston.site/#person',
+			name: SITE_TITLE,
+			url: 'https://benweston.site/',
+			jobTitle: 'Platform Engineer',
+			description: SITE_SUBTITLE,
+			sameAs: [
+				'https://github.com/benweston',
+				'https://www.linkedin.com/in/westonb26918/',
+			],
+		},
+	],
+};
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+{noindex && <meta name="robots" content="noindex" />}
 
 <!-- Theme Detection (Blocking inline script to prevent FOUC; defaults to dark) -->
 <script is:inline>
@@ -54,3 +86,6 @@ const ogImage = await getImage({ src: image, width: 1200, format: 'png' });
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
+
+<!-- Structured Data (JSON-LD) -->
+<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />

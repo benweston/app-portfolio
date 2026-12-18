@@ -20,36 +20,9 @@ const pageDescription =
 
 		/* Organisation Block */
 		.org-group {
-			position: relative;
-			overflow: hidden;
-			background: var(--glass-glaze), var(--glass-bg);
-			border: 0;
 			border-radius: 18px;
 			padding: 1.65rem 1.85rem;
 			margin-bottom: 2rem;
-			box-shadow: var(--box-shadow);
-			backdrop-filter: var(--glass-blur);
-			-webkit-backdrop-filter: var(--glass-blur);
-			transition: background 0.2s ease;
-		}
-
-		.org-group::before,
-		.education-card::before {
-			content: '';
-			position: absolute;
-			inset: 0;
-			border-radius: inherit;
-			padding: 1px;
-			background: var(--glass-rim-gradient);
-			-webkit-mask:
-				linear-gradient(#000 0 0) content-box,
-				linear-gradient(#000 0 0);
-			-webkit-mask-composite: xor;
-			mask:
-				linear-gradient(#000 0 0) content-box,
-				linear-gradient(#000 0 0);
-			mask-composite: exclude;
-			pointer-events: none;
 		}
 
 		.org-group:last-child {
@@ -184,16 +157,8 @@ const pageDescription =
 
 		/* Education Card */
 		.education-card {
-			position: relative;
-			overflow: hidden;
-			background: var(--glass-glaze), var(--glass-bg);
-			border: 0;
 			border-radius: 18px;
 			padding: 1.65rem 1.85rem;
-			box-shadow: var(--box-shadow);
-			backdrop-filter: var(--glass-blur);
-			-webkit-backdrop-filter: var(--glass-blur);
-			transition: background 0.2s ease;
 		}
 
 		.education-header {
@@ -263,17 +228,6 @@ const pageDescription =
 				padding: 1rem;
 			}
 		}
-
-		@media (prefers-reduced-transparency: reduce) {
-			.org-group,
-			.education-card {
-				border: 1px solid var(--glass-border);
-			}
-			.org-group::before,
-			.education-card::before {
-				display: none;
-			}
-		}
 	</style>
 
 	<div class="page-header">
@@ -291,7 +245,7 @@ const pageDescription =
 			<h2 id="education-heading">Education</h2>
 		</div>
 
-		<article class="education-card current">
+		<article class="glass-panel education-card current">
 			<div class="education-header">
 				<div>
 					<h3 class="education-institution">Keele University</h3>
@@ -340,7 +294,7 @@ const pageDescription =
 		</div>
 
 		<!-- Springer Nature -->
-		<article class="org-group" aria-label="Springer Nature career history">
+		<article class="glass-panel org-group" aria-label="Springer Nature career history">
 			<div class="org-header">
 				<h3 class="org-name">Springer Nature</h3>
 				<div class="org-meta">Full-time · London, England, United Kingdom</div>
@@ -473,7 +427,7 @@ const pageDescription =
 		</article>
 
 		<!-- BioMed Central -->
-		<article class="org-group" aria-label="BioMed Central career history">
+		<article class="glass-panel org-group" aria-label="BioMed Central career history">
 			<div class="org-header">
 				<h3 class="org-name">BioMed Central</h3>
 				<div class="org-meta">Full-time · London, England, United Kingdom</div>
