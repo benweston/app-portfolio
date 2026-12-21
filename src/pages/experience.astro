@@ -91,6 +91,11 @@ const pageDescription =
 			border: 3px solid rgb(var(--gray));
 			box-sizing: border-box;
 			z-index: 1;
+			transition:
+				border-color 0.18s ease,
+				background-color 0.18s ease,
+				box-shadow 0.18s ease,
+				transform 0.18s ease;
 		}
 
 		.timeline-item.current .timeline-marker {
@@ -115,6 +120,7 @@ const pageDescription =
 			font-weight: 700;
 			margin: 0;
 			color: rgb(var(--black));
+			transition: color 0.18s ease;
 		}
 
 		.role-date {
@@ -126,6 +132,10 @@ const pageDescription =
 			padding: 0.18rem 0.68rem;
 			border-radius: 999px;
 			white-space: nowrap;
+			transition:
+				background-color 0.18s ease,
+				border-color 0.18s ease,
+				color 0.18s ease;
 		}
 
 		.timeline-item.current .role-date,
@@ -133,6 +143,31 @@ const pageDescription =
 			background: rgba(var(--accent-rgb), 0.14);
 			border-color: rgba(var(--accent-rgb), 0.45);
 			color: var(--accent);
+		}
+
+		.timeline-item:hover .timeline-marker {
+			border-color: var(--accent);
+			background-color: var(--accent);
+			box-shadow:
+				0 0 0 4px rgba(var(--accent-rgb), 0.24),
+				0 0 14px rgba(var(--accent-rgb), 0.52);
+			transform: scale(1.15);
+		}
+
+		.timeline-item:hover .role-title {
+			color: var(--accent);
+		}
+
+		.timeline-item:hover .role-date {
+			background: rgba(var(--accent-rgb), 0.14);
+			border-color: rgba(var(--accent-rgb), 0.45);
+			color: var(--accent);
+		}
+
+		.timeline-item:hover .tag {
+			border-color: rgba(var(--accent-rgb), 0.45);
+			background: rgba(var(--accent-rgb), 0.10);
+			color: rgb(var(--black));
 		}
 
 		.achievements {
@@ -159,6 +194,55 @@ const pageDescription =
 		.education-card {
 			border-radius: 18px;
 			padding: 1.65rem 1.85rem;
+		}
+
+		.education-card:hover,
+		.education-card:focus-visible {
+			transform: translateY(-5px) scale(1.006);
+			background: var(--glass-glaze-hover), var(--glass-bg-hover);
+			box-shadow: var(--box-shadow-hover);
+		}
+
+		.org-group:hover,
+		.org-group:focus-visible {
+			transform: translateY(-4px);
+			background: var(--glass-glaze-hover), var(--glass-bg-hover);
+			box-shadow: var(--box-shadow-hover);
+		}
+
+		.education-card:hover::before,
+		.education-card:focus-visible::before,
+		.org-group:hover::before,
+		.org-group:focus-visible::before {
+			padding: 1.5px;
+			background: var(--glass-rim-hover);
+		}
+
+		.education-card:hover .tag,
+		.education-card:focus-visible .tag {
+			border-color: rgba(var(--accent-rgb), 0.45);
+			background: rgba(var(--accent-rgb), 0.10);
+			color: rgb(var(--black));
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.timeline-marker,
+			.role-title,
+			.role-date {
+				transition: none;
+			}
+			.timeline-item:hover .timeline-marker {
+				transform: none;
+			}
+		}
+
+		@media (prefers-reduced-transparency: reduce) {
+			.education-card:hover,
+			.education-card:focus-visible,
+			.org-group:hover,
+			.org-group:focus-visible {
+				border-color: var(--glass-border-hover);
+			}
 		}
 
 		.education-header {
