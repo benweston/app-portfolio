@@ -95,14 +95,27 @@ import profilePic from '../assets/profile.jpg';
 
 		.card:hover,
 		.card:focus-visible {
-			transform: translateY(-3px);
+			transform: translateY(-5px) scale(1.01);
 			background: var(--glass-glaze-hover), var(--glass-bg-hover);
 			box-shadow: var(--box-shadow-hover);
 		}
 
 		.card:hover::before,
 		.card:focus-visible::before {
+			padding: 1.5px;
 			background: var(--glass-rim-hover);
+		}
+
+		.card:hover h3,
+		.card:focus-visible h3 {
+			color: var(--accent);
+		}
+
+		.card:hover .tag,
+		.card:focus-visible .tag {
+			border-color: rgba(var(--accent-rgb), 0.45);
+			background: rgba(var(--accent-rgb), 0.10);
+			color: rgb(var(--black));
 		}
 
 		/* One-shot diagonal hover light sweep strictly on interactive project cards */
@@ -146,6 +159,7 @@ import profilePic from '../assets/profile.jpg';
 			font-size: 1.15rem;
 			margin-bottom: 0.5rem;
 			color: rgb(var(--black));
+			transition: color 0.18s ease;
 		}
 
 		.card p {
@@ -232,9 +246,9 @@ import profilePic from '../assets/profile.jpg';
 		<h1 class="hero-title">Ben Weston</h1>
 		<div class="hero-subtitle">{SITE_SUBTITLE}</div>
 		<p class="hero-bio">
-			Welcome! I am an engineer focused on the full stack of modern AI development: from mastering
-			shell and Python as core enabling skills, to building machine learning and mathematical
-			foundations, to local GPU compute and frontier agentic engineering. Here you'll find active
+			Welcome! I'm a Platform Engineer focused on building reliable, automated infrastructure at
+			scale: from Go services and tooling, to Infrastructure as Code with Terraform and Terragrunt,
+			to Kubernetes orchestration and frontier agentic engineering. Here you'll find active
 			projects, architecture schematics, and sandbox experiments.
 		</p>
 		<div class="action-buttons">
@@ -259,59 +273,60 @@ import profilePic from '../assets/profile.jpg';
 
 	<section>
 		<div class="section-header">
-			<h2>Core Engineering Focus</h2>
+			<h2>Core Engineering Stack</h2>
 		</div>
 		<div class="grid-cards grid-4x1">
 			<div class="glass-panel card">
 				<div>
-					<h3>Shell, Python & Tooling</h3>
+					<h3>The Go Programming Language</h3>
 					<p>
-						Mastering Bash, shell languages, and Python as core enabling skills to build fast,
-						reproducible environments, custom CLI utilities, and automated workflows.
+						Engineering fast, reliable platform services, custom CLI utilities, and cloud
+						automation tooling in Go, favouring simple concurrency, minimal immutable container
+						builds, and predictable production operations.
 					</p>
 				</div>
 				<ul class="tag-list">
 					<li class="tag">Automation</li>
-					<li class="tag">Bash & Shell</li>
-					<li class="tag">CI/CD</li>
-					<li class="tag">Python</li>
+					<li class="tag">CLIs</li>
+					<li class="tag">Go</li>
+					<li class="tag">Services</li>
 					<li class="tag">Tooling</li>
 				</ul>
 			</div>
 
 			<div class="glass-panel card">
 				<div>
-					<h3>Machine Learning & Foundations</h3>
+					<h3>Infrastructure as Code</h3>
 					<p>
-						Moving beyond black-box AI by building mathematical foundations across linear algebra,
-						multivariable calculus, probability, statistics, and optimisation, alongside hands-on
-						work with Jupyter, NumPy, pandas, Matplotlib, Scikit-learn, and PyTorch.
+						Provisioning modular, repeatable multi-environment cloud infrastructure with Terraform
+						and Terragrunt, enforcing DRY configuration hierarchies, automated drift detection, and
+						remote state management.
 					</p>
 				</div>
 				<ul class="tag-list">
-					<li class="tag">Data Science</li>
-					<li class="tag">Deep Learning</li>
-					<li class="tag">Jupyter</li>
-					<li class="tag">PyTorch</li>
-					<li class="tag">Scikit-learn</li>
+					<li class="tag">HCL</li>
+					<li class="tag">IaC</li>
+					<li class="tag">Modules</li>
+					<li class="tag">Terraform</li>
+					<li class="tag">Terragrunt</li>
 				</ul>
 			</div>
 
 			<div class="glass-panel card">
 				<div>
-					<h3>Local AI & Compute Architecture</h3>
+					<h3>Containers &amp; Orchestration</h3>
 					<p>
-						Driving state-of-the-art local agentic workflows with OpenCode and Ollama on NVIDIA
-						RTX Pro GPUs, alongside R&amp;D into an 8-node NVIDIA DGX Spark supercluster over a
-						200G/400G MikroTik QSFP-DD fabric.
+						Designing and operating resilient, declarative Kubernetes platforms for containerised
+						workloads, focusing on cluster architecture, workload isolation, automated rollouts, and
+						production observability.
 					</p>
 				</div>
 				<ul class="tag-list">
-					<li class="tag">200G/400G</li>
-					<li class="tag">DGX Spark</li>
-					<li class="tag">NVIDIA</li>
-					<li class="tag">Ollama</li>
-					<li class="tag">OpenCode</li>
+					<li class="tag">Cloud Native</li>
+					<li class="tag">Containers</li>
+					<li class="tag">Kubernetes</li>
+					<li class="tag">Observability</li>
+					<li class="tag">Orchestration</li>
 				</ul>
 			</div>
 
@@ -319,16 +334,17 @@ import profilePic from '../assets/profile.jpg';
 				<div>
 					<h3>Frontier Agentic Engineering</h3>
 					<p>
-						Pairing agentic development harnesses with the latest frontier models to design
-						complex systems architectures, prototype rapidly, and ship production software.
+						Pairing agentic development harnesses and frontier models with local OpenCode and
+						Ollama workflows to design complex systems architectures, prototype rapidly, and ship
+						production software.
 					</p>
 				</div>
 				<ul class="tag-list">
 					<li class="tag">Agentic AI</li>
-					<li class="tag">Architecture</li>
 					<li class="tag">Frontier Models</li>
 					<li class="tag">Harnesses</li>
-					<li class="tag">Workflows</li>
+					<li class="tag">Ollama</li>
+					<li class="tag">OpenCode</li>
 				</ul>
 			</div>
 		</div>
