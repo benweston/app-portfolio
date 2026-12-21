@@ -1,7 +1,7 @@
 <a href="https://github.com/benweston/app-portfolio">
     <img
         src="https://raw.githubusercontent.com/benweston/app-portfolio/main/assets/banners/main-banner.png"
-        alt="Ben Weston - Shell & Python · ML & Local AI Compute · Frontier Agentic AI"
+        alt="Ben Weston - Platform Engineering · Go, Kubernetes & IaC · Frontier Agentic AI"
         width="880"
     />
 </a>
@@ -58,8 +58,8 @@ gcloud projects get-iam-policy app-portfolio-e0f7f \
 
 <div align="justify">
 
-- **Permitted Operations:** Create new releases, upload static files to Hosting buckets, finalize release manifests, and release to hosting targets (`live` and `stage`).   
-- **Denied Operations:** Cannot modify Google Cloud IAM policies, create or delete GCP projects, access Cloud Storage buckets outside hosting, or modify billing.   
+- **Permitted Operations:** Create new releases, upload static files to Hosting buckets, finalise release manifests, and release to hosting targets (`live` and `stage`).   
+- **Denied Operations:** Cannot modify Google Cloud IAM policies, create or delete Google Cloud projects, access Cloud Storage buckets outside hosting, or modify billing.   
 
 </div>
 
@@ -76,7 +76,7 @@ Authentication credentials are encrypted using GitHub Repository Secrets:
 </div>
 
 > [!NOTE]   
-> The PR validation workflow (`ci.yml`) does **not** have access to `FIREBASE_SERVICE_ACCOUNT`, ensuring untrusted pull requests cannot exfiltrate credentials or trigger unauthorized deployments.   
+> The PR validation workflow (`ci.yml`) does **not** have access to `FIREBASE_SERVICE_ACCOUNT`, ensuring untrusted pull requests cannot exfiltrate credentials or trigger unauthorised deployments.   
 
 ## End-to-End Authentication Flow
 
@@ -86,16 +86,16 @@ sequenceDiagram
     participant Dev as Engineer / Tag Push
     participant GHA as GitHub Actions Runner
     participant Sec as GitHub Secrets Store
-    participant GCP as Google Cloud IAM (STS / Auth)
+    participant GC as Google Cloud IAM (STS / Auth)
     participant FB as Firebase Hosting Edge
 
     Dev->>GHA: Push tag v* (or push to main)
     GHA->>Sec: Retrieve FIREBASE_SERVICE_ACCOUNT
     Sec-->>GHA: Return encrypted JSON Key
-    GHA->>GCP: Authenticate via google-github-actions/auth@v2
-    GCP-->>GHA: Mint temporary OAuth2 access token
+    GHA->>GC: Authenticate via google-github-actions/auth@v2
+    GC-->>GHA: Mint temporary OAuth2 access token
     GHA->>FB: npx firebase deploy --only hosting:<target>
-    FB->>GCP: Validate roles/firebasehosting.admin on token
-    GCP-->>FB: Authorization Granted
-    FB-->>GHA: Release finalized and deployed live
+    FB->>GC: Validate roles/firebasehosting.admin on token
+    GC-->>FB: Authorisation Granted
+    FB-->>GHA: Release finalised and deployed live
 ```

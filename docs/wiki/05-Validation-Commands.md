@@ -1,7 +1,7 @@
 <a href="https://github.com/benweston/app-portfolio">
     <img
         src="https://raw.githubusercontent.com/benweston/app-portfolio/main/assets/banners/main-banner.png"
-        alt="Ben Weston - Shell & Python · ML & Local AI Compute · Frontier Agentic AI"
+        alt="Ben Weston - Platform Engineering · Go, Kubernetes & IaC · Frontier Agentic AI"
         width="880"
     />
 </a>

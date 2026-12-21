@@ -1,7 +1,7 @@
 <a href="https://github.com/benweston/app-portfolio">
     <img
         src="https://raw.githubusercontent.com/benweston/app-portfolio/main/assets/banners/main-banner.png"
-        alt="Ben Weston - Shell & Python · ML & Local AI Compute · Frontier Agentic AI"
+        alt="Ben Weston - Platform Engineering · Go, Kubernetes & IaC · Frontier Agentic AI"
         width="880"
     />
 </a>
@@ -96,10 +96,10 @@
 <div align="justify">
 
 - **Symptom:** GitHub prevents merging because the `CI Validation` workflow failed.   
-- **Root Cause:** The code in the PR branch failed `npx astro check` or `npm run build`.   
+- **Root Cause:** The code in the PR branch failed `npx astro check`, `npm run build`, or one of the automated test suites (`test:build`, `test:e2e`, `test:lighthouse`).   
 - **Resolution:** Click **Details** on the failed check in the PR. Reproduce locally using:   
   ```bash
-  npx astro check && npm run build
+  npx astro check && npm run build && npm test
   ```
   Fix the issue in the feature branch and push a new commit. The check will re-run automatically.   
 

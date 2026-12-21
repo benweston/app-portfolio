@@ -1,17 +1,17 @@
 # App Portfolio (`benweston.site`) - Agent Instructions & Project Context
 
 ## Project Overview
-This repository contains the source code for Ben Weston's personal website and engineering portfolio at [benweston.site](https://benweston.site/). The site showcases shell and Python mastery, machine learning and mathematical foundations, local AI compute architecture, and frontier agentic engineering.   
+This repository contains the source code for Ben Weston's personal website and engineering portfolio at [benweston.site](https://benweston.site/). The site showcases Platform Engineering across Go, Infrastructure as Code (Terraform and Terragrunt), Containers & Orchestration (Kubernetes), and Frontier Agentic Engineering.   
 
 ---
 
-## Core Engineering Focus & Stack Progression
+## Core Engineering Stack & Positioning
 
-Content and profile cards follow a defined four-layer progression:   
-1. **Shell, Python & Tooling:** Mastering Bash, shell languages, and Python as core enabling skills to build fast, reproducible environments, custom CLI utilities, and automated workflows.   
-2. **Machine Learning & Foundations:** Building mathematical foundations across linear algebra, multivariable calculus, probability, statistics, and optimisation, alongside hands-on work with Jupyter, NumPy, pandas, Matplotlib, Scikit-learn, and PyTorch.   
-3. **Local AI & Compute Architecture:** State-of-the-art local agentic workflows with OpenCode and Ollama on NVIDIA RTX Pro GPUs, alongside hardware R&D into multi-node NVIDIA DGX Spark clusters over 200G/400G MikroTik QSFP-DD fabrics.   
-4. **Frontier Agentic Engineering:** Pairing agentic development harnesses with the latest frontier models for complex systems architecture, rapid prototyping, and software delivery.   
+Content and profile cards follow a defined four-pillar stack:   
+1. **The Go Programming Language:** Engineering fast, reliable platform services, custom CLI utilities, and cloud automation tooling in Go, favouring simple concurrency, minimal immutable container builds, and predictable production operations.   
+2. **Infrastructure as Code:** Provisioning modular, repeatable multi-environment cloud infrastructure with Terraform and Terragrunt, enforcing DRY configuration hierarchies, automated drift detection, and remote state management.   
+3. **Containers & Orchestration:** Designing and operating resilient, declarative Kubernetes platforms for containerised workloads, focusing on cluster architecture, workload isolation, automated rollouts, and production observability.   
+4. **Frontier Agentic Engineering:** Pairing agentic development harnesses and frontier models with local OpenCode and Ollama workflows to design complex systems architectures, prototype rapidly, and ship production software.   
 
 > [!NOTE]
 > **Stack Scope:** TypeScript is utilised strictly as internal tooling for Astro's static type-checking and component props. It is **not** part of Ben's highlighted personal engineering stack. Do not feature TypeScript in copy, skills lists, or portfolio cards. Also retire legacy Linux system administration and `DevEx` branding from personal-identity copy (historical employment records on `/experience` remain factual).   
@@ -46,18 +46,20 @@ app-portfolio/
 │   └── screenshots/        # Project and demo screenshots
 ├── docs/                   # Project documentation
 │   └── wiki/               # Canonical Markdown source for GitHub Wiki
-├── public/                 # Static assets served at site root (favicons, apple-touch-icon)
+├── public/                 # Static assets served at site root (favicons, apple-touch-icon, robots.txt)
+├── scripts/                # Lighthouse CI runner and post-deploy smoke-check script
 ├── src/
 │   ├── assets/             # Bundled, optimised image and font assets (profile.jpg, about-photo.jpg, fonts/)
 │   ├── components/         # Reusable Astro UI components (Header, Footer, BaseHead, ThemeToggle)
 │   ├── content/            # Content Collections directory
 │   ├── layouts/            # Shared page layout templates (PageLayout.astro)
-│   ├── pages/              # File-based routing (index.astro, about.astro, experience.astro)
+│   ├── pages/              # File-based routing (index.astro, about.astro, experience.astro, 404.astro)
 │   ├── styles/             # Global stylesheets (global.css)
 │   ├── consts.ts           # Site-wide constants (SITE_TITLE, SITE_SUBTITLE, SITE_DESCRIPTION)
 │   └── content.config.ts   # Schema definitions for content collections
+├── tests/                  # Automated build-output contract and Playwright E2E/WCAG test suites
 ├── astro.config.mjs        # Astro configuration, integrations (mdx, sitemap), and local redirects
-├── firebase.json           # Firebase Multisite hosting configuration and edge redirects
+├── firebase.json           # Firebase Multisite hosting configuration, security headers, caching, and edge redirects
 ├── .firebaserc             # Firebase project and target mappings (live, stage)
 ├── package.json            # Project dependencies and npm scripts
 ├── tsconfig.json           # TypeScript configuration extending astro/tsconfigs/strict
@@ -78,6 +80,11 @@ All development commands are executed from the repository root:
 | `npm run build` | Build static production site into `dist/` |
 | `npm run preview` | Locally serve and preview the compiled `dist/` build |
 | `npx astro check` | Run type checking and diagnostics across Astro components |
+| `npm run test:build` | Run build-output, SEO, CSS, and Firebase config contract tests |
+| `npm run test:e2e` | Run Playwright desktop/mobile E2E and WCAG 2.1 AA audits |
+| `npm run test:lighthouse` | Run Lighthouse CI performance, accessibility, and SEO budgets |
+| `npm test` | Run all local automated test suites sequentially |
+| `npm run test:smoke -- <url>` | Run post-deploy live route, redirect, and security header checks |
 
 ---
 
@@ -132,9 +139,9 @@ Trunk-Based Development with automated checks and promotion:
 
 | Workflow | Trigger | Action | Target URL |
 | :--- | :--- | :--- | :--- |
-| `ci.yml` | Pull Request to `main` | Runs `npx astro check` & `npm run build` | N/A (Build verification gate) |
-| `deploy-staging.yml` | Push/merge to `main` | Validates, builds & deploys to Staging | `https://stage.benweston.site` |
-| `deploy-production.yml` | Tag push `v*` (or manual dispatch) | Validates, builds & deploys to Production | `https://benweston.site` |
+| `ci.yml` | Push or PR to `main` (or manual dispatch) | Runs `astro check`, `build`, `test:build`, Playwright E2E/WCAG & Lighthouse CI | N/A (CI validation gate) |
+| `deploy-staging.yml` | Push/merge to `main` (ignoring `docs/**`, `README.md`, `GEMINI.md`) | Validates, builds, tests, deploys & smoke-checks Staging | `https://stage.benweston.site` |
+| `deploy-production.yml` | Tag push `v*` (or manual dispatch) | Validates, builds, tests, deploys & smoke-checks Production | `https://benweston.site` |
 | `sync-wiki.yml` | Push to `main` (`docs/wiki/**`) or manual dispatch | Mirrors `docs/wiki/*.md` to `.wiki.git` | `https://github.com/benweston/app-portfolio/wiki` |
 
 - **Authentication:** Hosting deployments authenticate using Google Service Account secret `FIREBASE_SERVICE_ACCOUNT` via `google-github-actions/auth@v2`. Wiki synchronisation uses the built-in ephemeral `GITHUB_TOKEN` (`permissions: contents: write`).

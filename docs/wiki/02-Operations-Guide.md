@@ -1,7 +1,7 @@
 <a href="https://github.com/benweston/app-portfolio">
     <img
         src="https://raw.githubusercontent.com/benweston/app-portfolio/main/assets/banners/main-banner.png"
-        alt="Ben Weston - Shell & Python · ML & Local AI Compute · Frontier Agentic AI"
+        alt="Ben Weston - Platform Engineering · Go, Kubernetes & IaC · Frontier Agentic AI"
         width="880"
     />
 </a>
@@ -74,16 +74,16 @@ All deployments run via GitHub Actions authenticated using Google Cloud service 
 
 </div>
 
-### 1. PR Gatekeeper (`.github/workflows/ci.yml`)
+### 1. CI Validation Gate (`.github/workflows/ci.yml`)
 
 <div align="justify">
 
-- **Trigger:** Pull Requests targeting `main`.   
+- **Trigger:** Pushes and Pull Requests targeting `main`, or manual `workflow_dispatch`.   
 - **Tasks:**   
-  - Installs dependencies (`npm ci`).   
-  - Runs Astro static diagnostics (`npx astro check`).   
-  - Verifies production compilation (`npm run build`).   
-- **Purpose:** Prevents broken code, missing imports, or typing errors from ever merging into `main`. Requires zero cloud secrets.   
+  - Installs dependencies on Node.js 24 LTS (`npm ci`).   
+  - Runs Astro static diagnostics (`npx astro check`) and compiles the static bundle (`npm run build`).   
+  - Executes build-output contract tests (`npm run test:build`), Playwright E2E and WCAG 2.1 AA audits (`npm run test:e2e`), and Lighthouse CI budgets (`npm run test:lighthouse`).   
+- **Purpose:** Prevents broken code, accessibility regressions, or performance drops from entering `main`. Requires zero cloud secrets.   
 
 </div>
 
@@ -91,12 +91,12 @@ All deployments run via GitHub Actions authenticated using Google Cloud service 
 
 <div align="justify">
 
-- **Trigger:** Push or merge to `main`.   
+- **Trigger:** Push or merge to `main` (ignoring documentation-only paths: `docs/**`, `README.md`, `GEMINI.md`).   
 - **Tasks:**   
-  - Executes type-checking and compiles static assets into `dist/`.   
-  - Authenticates to Google Cloud.   
-  - Executes `npx firebase deploy --only hosting:stage`.   
-- **Purpose:** Ensures `stage.benweston.site` is an always-fresh, living preview of the latest commit on `main`.   
+  - Runs `npx astro check`, `npm run build`, and `npm run test:build` on Node.js 24 LTS.   
+  - Authenticates to Google Cloud and executes `npx firebase deploy --only hosting:stage`.   
+  - Runs post-deploy smoke checks (`bash scripts/smoke-check.sh https://stage.benweston.site`) verifying routes, 301 redirects, and security headers.   
+- **Purpose:** Ensures `stage.benweston.site` is an always-fresh, verified preview of the latest site commit on `main`.   
 
 </div>
 
@@ -104,11 +104,11 @@ All deployments run via GitHub Actions authenticated using Google Cloud service 
 
 <div align="justify">
 
-- **Trigger:** Tag push matching `v*` (e.g. `v2.0.0`), or manual `workflow_dispatch`.   
+- **Trigger:** Tag push matching `v*` (e.g. `v2.13.0`), or manual `workflow_dispatch`.   
 - **Tasks:**   
-  - Compiles fresh static assets into `dist/`.   
-  - Authenticates to Google Cloud.   
-  - Executes `npx firebase deploy --only hosting:live`.   
+  - Runs `npx astro check`, `npm run build`, and `npm run test:build` on Node.js 24 LTS.   
+  - Authenticates to Google Cloud and executes `npx firebase deploy --only hosting:live`.   
+  - Runs post-deploy smoke checks (`bash scripts/smoke-check.sh https://benweston.site`).   
 - **Purpose:** Promotes verified staging code to the live domain.   
 
 </div>
@@ -176,7 +176,7 @@ git push origin main
 1. Navigate to **Releases → Draft a new release**.   
 2. **Tag:** Enter `v<x.y.z>` (select *Create new tag on publish*).   
 3. **Target:** `main`.   
-4. **Title:** `v<x.y.z> - <Short Summary>`.   
+4. **Title:** `Release v<x.y.z> - <Short Summary>`.   
 5. **Description:** Use the standard three-tier template:   
 
 ```markdown
@@ -184,7 +184,7 @@ git push origin main
 - Key user-facing updates, new pages, or major architectural milestones.
 
 ## Key Focus Areas
-- Deep-dive technical changes across Shell/Python, ML, Local AI, Agentic Engineering, or CI/CD.
+- Deep-dive technical changes across Platform Engineering (Go, Kubernetes, Terraform & Terragrunt), Agentic Engineering, Liquidglass UI, or CI/CD.
 
 ## Next Steps
 - Planned follow-up improvements and next iterations.

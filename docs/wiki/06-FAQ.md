@@ -1,7 +1,7 @@
 <a href="https://github.com/benweston/app-portfolio">
     <img
         src="https://raw.githubusercontent.com/benweston/app-portfolio/main/assets/banners/main-banner.png"
-        alt="Ben Weston - Shell & Python · ML & Local AI Compute · Frontier Agentic AI"
+        alt="Ben Weston - Platform Engineering · Go, Kubernetes & IaC · Frontier Agentic AI"
         width="880"
     />
 </a>
@@ -32,7 +32,7 @@ If every commit pushed to `main` went straight to live, staging would be rendere
 <div align="justify">
 
 **A:** 
-- A **Git Tag** (`git tag v0.2.0`) is a native Git pointer marking a specific commit in history. Pushing this tag triggers the GitHub Action to deploy to `benweston.site`.   
+- A **Git Tag** (`git tag v2.13.0`) is a native Git pointer marking a specific commit in history. Pushing this tag triggers the GitHub Action to deploy to `benweston.site`.   
 - A **GitHub Release** is a GitHub platform feature built on top of the git tag that attaches rich, structured Markdown release notes (`## Highlights`, `## Key Focus Areas`, `## Next Steps`), changelogs, and source code archives.   
 - When you draft and publish a release on GitHub, it automatically creates the tag and fires the deployment action simultaneously.   
 
@@ -44,7 +44,7 @@ If every commit pushed to `main` went straight to live, staging would be rendere
 
 <div align="justify">
 
-**A:** TypeScript is used strictly as internal tooling for Astro’s static analysis engine, configuration typing (`src/content.config.ts`), and component prop validation (`interface Props` in `BaseHead.astro`). It is not featured in copy, skills cards, or portfolio highlights because the highlighted software stack centres on **Bash/Shell scripting** for workflow automation and **Python** for systems and software development.   
+**A:** TypeScript is used strictly as internal tooling for Astro’s static analysis engine, configuration typing (`src/content.config.ts`), and component prop validation (`interface Props` in `BaseHead.astro`). It is not featured in copy, skills cards, or portfolio highlights because the highlighted engineering stack centres on **Platform Engineering** across **Go**, **Kubernetes**, **Terraform & Terragrunt**, and **Frontier Agentic AI**.   
 
 </div>
 
