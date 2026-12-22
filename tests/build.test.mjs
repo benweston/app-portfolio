@@ -267,3 +267,38 @@ test('compiled CSS preserves scroll-driven animation-timeline and accessibility 
 		'Compiled CSS missing prefers-reduced-transparency: reduce media query',
 	);
 });
+
+test('embedded search index is valid and every target anchor resolves on its page', () => {
+	const homeHtml = readDistFile('index.html');
+	const experienceHtml = readDistFile('experience/index.html');
+
+	assert.match(homeHtml, /id="search-trigger"/, 'Home page missing header search trigger');
+	assert.match(homeHtml, /id="search-dialog"/, 'Home page missing search dialog');
+
+	const indexMatch = homeHtml.match(
+		/<script\b[^>]*id="search-index-data"[^>]*>([\s\S]*?)<\/script>/i,
+	);
+	assert.ok(indexMatch, 'Home page missing embedded search index JSON');
+
+	const entries = JSON.parse(indexMatch[1]);
+	assert.ok(Array.isArray(entries) && entries.length >= 10, 'Expected populated search index');
+
+	const categories = new Set(entries.map((entry) => entry.category));
+	for (const expectedCategory of ['Core Stack', 'Projects', 'Experience', 'Education']) {
+		assert.ok(categories.has(expectedCategory), `Search index missing category ${expectedCategory}`);
+	}
+
+	const routeHtml = new Map([
+		['/', homeHtml],
+		['/experience', experienceHtml],
+	]);
+
+	for (const entry of entries) {
+		const targetHtml = routeHtml.get(entry.route);
+		assert.ok(targetHtml, `Unexpected search entry route: ${entry.route}`);
+		assert.ok(
+			targetHtml.includes(`id="${entry.id}"`),
+			`Search target #${entry.id} not found in built HTML for ${entry.route}`,
+		);
+	}
+});

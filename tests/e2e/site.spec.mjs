@@ -186,3 +186,102 @@ test('custom 404 page renders cleanly and passes WCAG 2.1 AA', async ({ page }) 
 		.analyze();
 	expect(results.violations, formatAxeViolations(results.violations)).toEqual([]);
 });
+
+test('search palette filters across pages, supports aliases, and spotlights cross-page targets', async ({
+	page,
+}) => {
+	await page.goto('/', { waitUntil: 'networkidle' });
+
+	const dialog = page.locator('#search-dialog');
+	const input = page.locator('#search-input');
+	const status = page.locator('#search-status');
+
+	await expect(dialog).not.toBeVisible();
+
+	// Open via header trigger
+	await page.locator('#search-trigger').click();
+	await expect(dialog).toBeVisible();
+	await expect(input).toBeFocused();
+
+	// Cross-page search for Terraform
+	await input.fill('Terraform');
+	await expect(status).toContainText('across Home and Experience');
+	await expect(page.locator('#search-results .search-result')).toHaveCount(5);
+
+	// Short query precision: "Go" should match Go tags/terms without matching "Google Cloud" tag pills
+	await input.fill('Go');
+	const matchedTagTexts = await page
+		.locator('#search-results .search-result-tag.is-match')
+		.allTextContents();
+	expect(matchedTagTexts.length).toBeGreaterThan(0);
+	expect(matchedTagTexts.every((t) => t === 'Go')).toBe(true);
+
+	// Alias search: "k8s" matches Kubernetes items
+	await input.fill('k8s');
+	await expect(page.locator('#search-results')).toContainText('Containers & Orchestration');
+	await expect(page.locator('#search-results')).toContainText('Platform Engineer');
+
+	// Jump cross-page from Home search to Experience role and verify spotlight
+	await input.fill('Terraform');
+	await page
+		.locator('#search-results .search-result', { hasText: 'Platform Engineer' })
+		.first()
+		.click();
+
+	await expect(page).toHaveURL(/\/experience\?highlight=Terraform#role-platform-engineer$/);
+	await expect(page.locator('#role-platform-engineer')).toHaveClass(/search-spotlight/);
+	await expect(
+		page.locator('#role-platform-engineer button[data-tag="Terraform"]'),
+	).toHaveClass(/tag-matched/);
+	await expect(page.locator('#spotlight-bar')).toBeVisible();
+	await expect(page.locator('#spotlight-term')).toHaveText('Terraform');
+
+	// Dismiss spotlight cleanly
+	await page.locator('#spotlight-dismiss').click();
+	await expect(page.locator('#spotlight-bar')).toBeHidden();
+	await expect(page.locator('#role-platform-engineer')).not.toHaveClass(/search-spotlight/);
+});
+
+test('clickable tag pills and keyboard shortcuts open search without triggering project card links', async ({
+	page,
+}) => {
+	await page.goto('/', { waitUntil: 'networkidle' });
+
+	const dialog = page.locator('#search-dialog');
+	const input = page.locator('#search-input');
+
+	// Clicking a tag inside a featured project card opens search pre-filtered to that tag
+	await page.locator('#project-ingotadp button[data-tag="Terraform"]').click();
+	await expect(dialog).toBeVisible();
+	await expect(input).toHaveValue('Terraform');
+	await expect(page).toHaveURL(/\/$/);
+
+	// Pressing Escape closes the dialog
+	await page.keyboard.press('Escape');
+	await expect(dialog).not.toBeVisible();
+
+	// Pressing '/' opens the search dialog
+	await page.keyboard.press('/');
+	await expect(dialog).toBeVisible();
+	await expect(input).toBeFocused();
+});
+
+for (const theme of ['dark', 'light']) {
+	test(`open search palette (${theme} theme) passes WCAG 2.1 AA automated audit`, async ({
+		page,
+	}) => {
+		await page.addInitScript((selectedTheme) => {
+			localStorage.setItem('theme', selectedTheme);
+		}, theme);
+
+		await page.goto('/', { waitUntil: 'networkidle' });
+		await page.locator('#search-trigger').click();
+		await page.locator('#search-input').fill('Terraform');
+		await expect(page.locator('#search-results .search-result').first()).toBeVisible();
+
+		const results = await new AxeBuilder({ page })
+			.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+			.analyze();
+		expect(results.violations, formatAxeViolations(results.violations)).toEqual([]);
+	});
+}

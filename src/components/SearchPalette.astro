@@ -1,0 +1,1009 @@
+---
+import { getPopularTags, getSearchIndex } from '../data/portfolio';
+
+const searchIndex = getSearchIndex();
+const popularTags = getPopularTags(10);
+---
+
+<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-dialog-title">
+	<div class="search-shell">
+		<div class="search-header">
+			<span id="search-dialog-title" class="sr-only">
+				Search portfolio tags, projects, and experience
+			</span>
+			<svg
+				class="search-input-icon"
+				viewBox="0 0 24 24"
+				width="19"
+				height="19"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
+				<circle cx="11" cy="11" r="7"></circle>
+				<line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+			</svg>
+			<input
+				id="search-input"
+				type="search"
+				autocomplete="off"
+				spellcheck="false"
+				placeholder="Search tags, skills, projects, or roles..."
+				aria-label="Search tags, skills, projects, or roles"
+				aria-controls="search-results"
+			/>
+			<button
+				type="button"
+				id="search-clear"
+				class="search-clear"
+				aria-label="Clear search query"
+				hidden
+			>
+				Clear
+			</button>
+			<button type="button" id="search-close" class="search-close">Close</button>
+		</div>
+
+		<div class="search-quick-section" aria-label="Popular tags">
+			<div class="search-quick-label">Popular tags</div>
+			<div class="search-quick-tags" id="search-quick-tags">
+				{
+					popularTags.map((item) => (
+						<button
+							type="button"
+							class="quick-tag"
+							data-quick-tag={item.tag}
+							aria-pressed="false"
+						>
+							<span>{item.tag}</span>
+							<span class="quick-tag-count">{item.count}</span>
+						</button>
+					))
+				}
+			</div>
+		</div>
+
+		<div id="search-status" class="search-status" role="status" aria-live="polite"></div>
+
+		<div id="search-results" class="search-results" role="region" aria-label="Search results"></div>
+
+		<div class="search-footer" aria-hidden="true">
+			<span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+			<span><kbd>↵</kbd> Jump to item</span>
+			<span><kbd>Esc</kbd> Close</span>
+		</div>
+	</div>
+</dialog>
+
+<div id="spotlight-bar" class="spotlight-bar" role="status" aria-live="polite" hidden>
+	<span class="spotlight-copy">
+		Highlighted match for <strong id="spotlight-term"></strong>
+	</span>
+	<div class="spotlight-actions">
+		<button type="button" id="spotlight-search-all" class="spotlight-btn">All matches</button>
+		<button
+			type="button"
+			id="spotlight-dismiss"
+			class="spotlight-dismiss"
+			aria-label="Clear highlight"
+		>
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+</div>
+
+<script
+	is:inline
+	type="application/json"
+	id="search-index-data"
+	set:html={JSON.stringify(searchIndex)}
+/>
+
+<style>
+	.search-dialog {
+		--search-surface: rgba(255, 255, 255, 0.97);
+		--search-surface-elevated: rgba(242, 245, 250, 0.95);
+		--search-text-muted: rgb(58, 68, 88);
+		--search-border: rgba(34, 41, 57, 0.16);
+		--search-backdrop: rgba(15, 18, 25, 0.48);
+
+		padding: 0;
+		border: 1px solid var(--search-border);
+		border-radius: 20px;
+		background: var(--search-surface);
+		color: rgb(var(--black));
+		width: min(720px, calc(100vw - 2rem));
+		max-height: min(82vh, 720px);
+		margin: 8vh auto auto;
+		box-shadow:
+			0 28px 70px rgba(15, 18, 25, 0.28),
+			0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+		backdrop-filter: var(--glass-header-blur);
+		-webkit-backdrop-filter: var(--glass-header-blur);
+		overflow: hidden;
+	}
+
+	:global([data-theme='dark']) .search-dialog {
+		--search-surface: rgba(18, 23, 31, 0.97);
+		--search-surface-elevated: rgba(28, 35, 47, 0.92);
+		--search-text-muted: rgb(186, 196, 208);
+		--search-border: rgba(220, 228, 238, 0.16);
+		--search-backdrop: rgba(4, 7, 12, 0.72);
+		box-shadow:
+			0 32px 84px rgba(0, 0, 0, 0.72),
+			0 0 0 1px rgba(240, 246, 255, 0.1) inset;
+	}
+
+	.search-dialog::backdrop {
+		background: var(--search-backdrop);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+	}
+
+	.search-dialog[open] {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.search-shell {
+		display: flex;
+		flex-direction: column;
+		max-height: min(82vh, 720px);
+		overflow: hidden;
+	}
+
+	.search-header {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		padding: 0.9rem 1.1rem;
+		border-bottom: 1px solid var(--search-border);
+	}
+
+	.search-input-icon {
+		flex-shrink: 0;
+		color: var(--accent);
+	}
+
+	#search-input {
+		flex: 1;
+		min-width: 0;
+		appearance: none;
+		border: 0;
+		background: transparent;
+		color: rgb(var(--black));
+		font-family: inherit;
+		font-size: 1.02rem;
+		line-height: 1.4;
+		padding: 0.25rem 0;
+	}
+
+	#search-input::placeholder {
+		color: var(--search-text-muted);
+		opacity: 1;
+	}
+
+	#search-input:focus {
+		outline: none;
+	}
+
+	#search-input::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	.search-clear,
+	.search-close {
+		flex-shrink: 0;
+		font-family: inherit;
+		font-size: 0.78rem;
+		font-weight: 700;
+		line-height: 1;
+		padding: 0.42rem 0.65rem;
+		border-radius: 8px;
+		border: 1px solid var(--search-border);
+		background: var(--search-surface-elevated);
+		color: rgb(var(--black));
+		cursor: pointer;
+		transition:
+			border-color 0.16s ease,
+			color 0.16s ease,
+			background-color 0.16s ease;
+	}
+
+	.search-clear:hover,
+	.search-close:hover {
+		border-color: rgba(var(--accent-rgb), 0.55);
+		color: var(--accent);
+	}
+
+	.search-quick-section {
+		padding: 0.75rem 1.1rem 0.65rem;
+		border-bottom: 1px solid var(--search-border);
+	}
+
+	.search-quick-label {
+		font-size: 0.76rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--search-text-muted);
+		margin-bottom: 0.5rem;
+	}
+
+	.search-quick-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.quick-tag {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-family: inherit;
+		font-size: 0.78rem;
+		font-weight: 700;
+		padding: 0.28rem 0.62rem;
+		border-radius: 999px;
+		border: 1px solid var(--search-border);
+		background: var(--search-surface-elevated);
+		color: rgb(var(--black));
+		cursor: pointer;
+		transition:
+			border-color 0.16s ease,
+			background-color 0.16s ease,
+			color 0.16s ease,
+			transform 0.14s ease;
+	}
+
+	.quick-tag:hover,
+	.quick-tag.active {
+		border-color: rgba(var(--accent-rgb), 0.62);
+		background: rgba(var(--accent-rgb), 0.14);
+		color: var(--accent);
+	}
+
+	.quick-tag-count {
+		font-size: 0.72rem;
+		color: var(--search-text-muted);
+	}
+
+	.quick-tag:hover .quick-tag-count,
+	.quick-tag.active .quick-tag-count {
+		color: var(--accent);
+	}
+
+	.search-status {
+		padding: 0.55rem 1.1rem 0.25rem;
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--search-text-muted);
+	}
+
+	.search-results {
+		flex: 1;
+		overflow-y: auto;
+		padding: 0.35rem 1.1rem 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.search-results :global(.search-group) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	.search-results :global(.search-group-heading) {
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--search-text-muted);
+		padding: 0.25rem 0.15rem 0;
+	}
+
+	.search-results :global(.search-result) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding: 0.85rem 0.95rem;
+		border-radius: 12px;
+		border: 1px solid var(--search-border);
+		background: var(--search-surface-elevated);
+		text-decoration: none;
+		color: rgb(var(--black));
+		transition:
+			border-color 0.16s ease,
+			background-color 0.16s ease,
+			box-shadow 0.16s ease,
+			transform 0.14s ease;
+	}
+
+	.search-results :global(.search-result:hover),
+	.search-results :global(.search-result.is-selected),
+	.search-results :global(.search-result:focus-visible) {
+		border-color: rgba(var(--accent-rgb), 0.65);
+		background: rgba(var(--accent-rgb), 0.1);
+		box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.14);
+	}
+
+	.search-results :global(.search-result-top) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	.search-results :global(.search-result-title) {
+		font-size: 0.98rem;
+		font-weight: 700;
+		color: rgb(var(--black));
+	}
+
+	.search-results :global(.search-result:hover .search-result-title),
+	.search-results :global(.search-result.is-selected .search-result-title) {
+		color: var(--accent);
+	}
+
+	.search-results :global(.search-result-page) {
+		flex-shrink: 0;
+		font-size: 0.73rem;
+		font-weight: 700;
+		color: var(--accent);
+		padding: 0.14rem 0.5rem;
+		border-radius: 999px;
+		background: rgba(var(--accent-rgb), 0.12);
+		border: 1px solid rgba(var(--accent-rgb), 0.35);
+	}
+
+	.search-results :global(.search-result-context) {
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--search-text-muted);
+	}
+
+	.search-results :global(.search-result-summary) {
+		font-size: 0.86rem;
+		line-height: 1.48;
+		color: var(--search-text-muted);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.search-results :global(.search-result-tags) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: 0.2rem;
+	}
+
+	.search-results :global(.search-result-tag) {
+		font-size: 0.72rem;
+		font-weight: 700;
+		padding: 0.15rem 0.5rem;
+		border-radius: 6px;
+		border: 1px solid var(--search-border);
+		background: var(--search-surface);
+		color: var(--search-text-muted);
+	}
+
+	.search-results :global(.search-result-tag.is-match) {
+		border-color: rgba(var(--accent-rgb), 0.7);
+		background: rgba(var(--accent-rgb), 0.16);
+		color: var(--accent);
+	}
+
+	.search-results :global(.search-empty) {
+		padding: 2rem 1rem;
+		text-align: center;
+		color: var(--search-text-muted);
+		font-size: 0.94rem;
+	}
+
+	.search-footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.85rem 1.25rem;
+		padding: 0.65rem 1.1rem;
+		border-top: 1px solid var(--search-border);
+		background: var(--search-surface-elevated);
+		font-size: 0.76rem;
+		color: var(--search-text-muted);
+	}
+
+	.search-footer kbd {
+		display: inline-block;
+		font-family: inherit;
+		font-size: 0.72rem;
+		font-weight: 700;
+		padding: 0.1rem 0.38rem;
+		margin-right: 0.22rem;
+		border-radius: 5px;
+		border: 1px solid var(--search-border);
+		background: var(--search-surface);
+		color: rgb(var(--black));
+	}
+
+	/* Floating Spotlight Banner */
+	.spotlight-bar {
+		position: fixed;
+		left: 50%;
+		bottom: 1.25rem;
+		transform: translateX(-50%);
+		z-index: 120;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+		max-width: calc(100vw - 2rem);
+		padding: 0.62rem 0.85rem 0.62rem 1.1rem;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.96);
+		color: rgb(var(--black));
+		border: 1px solid rgba(var(--accent-rgb), 0.52);
+		box-shadow:
+			0 16px 40px rgba(15, 18, 25, 0.24),
+			0 0 0 1px rgba(var(--accent-rgb), 0.14);
+		backdrop-filter: var(--glass-header-blur);
+		-webkit-backdrop-filter: var(--glass-header-blur);
+		font-size: 0.86rem;
+	}
+
+	.spotlight-bar[hidden] {
+		display: none;
+	}
+
+	:global([data-theme='dark']) .spotlight-bar {
+		background: rgba(18, 23, 31, 0.96);
+		box-shadow:
+			0 18px 46px rgba(0, 0, 0, 0.68),
+			0 0 24px rgba(var(--accent-rgb), 0.22);
+	}
+
+	.spotlight-copy strong {
+		color: var(--accent);
+	}
+
+	.spotlight-actions {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.spotlight-btn,
+	.spotlight-dismiss {
+		font-family: inherit;
+		font-size: 0.78rem;
+		font-weight: 700;
+		border-radius: 999px;
+		border: 1px solid rgba(var(--accent-rgb), 0.45);
+		background: rgba(var(--accent-rgb), 0.14);
+		color: var(--accent);
+		padding: 0.3rem 0.72rem;
+		cursor: pointer;
+		line-height: 1.1;
+		transition:
+			background-color 0.16s ease,
+			border-color 0.16s ease;
+	}
+
+	.spotlight-btn:hover,
+	.spotlight-dismiss:hover {
+		background: rgba(var(--accent-rgb), 0.24);
+		border-color: rgba(var(--accent-rgb), 0.75);
+	}
+
+	.spotlight-dismiss {
+		padding: 0.3rem 0.56rem;
+		font-size: 0.95rem;
+	}
+
+	@media (max-width: 640px) {
+		.search-dialog {
+			width: calc(100vw - 1.25rem);
+			margin-top: 4vh;
+			max-height: 88vh;
+			border-radius: 16px;
+		}
+		.search-shell {
+			max-height: 88vh;
+		}
+		.search-footer {
+			display: none;
+		}
+		.spotlight-bar {
+			border-radius: 16px;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			padding: 0.7rem 0.9rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.quick-tag,
+		.search-clear,
+		.search-close,
+		.search-results :global(.search-result),
+		.spotlight-btn,
+		.spotlight-dismiss {
+			transition: none;
+		}
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		const CATEGORY_ORDER = ['Core Stack', 'Projects', 'Experience', 'Education'];
+
+		function escapeRegex(value) {
+			return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+		}
+
+		function normalizeRoute(pathname) {
+			return (pathname || '/').replace(/\/$/, '') || '/';
+		}
+
+		function matchesToken(text, token, shortWordOnly) {
+			const lower = text.toLowerCase();
+			if (shortWordOnly) {
+				const re = new RegExp(`(^|[^a-z0-9])${escapeRegex(token)}($|[^a-z0-9])`, 'i');
+				return re.test(lower);
+			}
+			return lower.includes(token);
+		}
+
+		function tagMatchesQuery(tag, query) {
+			const q = query.trim().toLowerCase();
+			if (!q) return false;
+			const lowerTag = tag.toLowerCase();
+			if (lowerTag === q) return true;
+			if (q.length <= 2) {
+				return matchesToken(lowerTag, q, true);
+			}
+			return lowerTag.includes(q);
+		}
+
+		function scoreEntry(entry, rawQuery) {
+			const q = rawQuery.trim().toLowerCase();
+			if (!q) return 1;
+
+			const shortWordOnly = q.length <= 2;
+			let score = 0;
+
+			for (const tag of entry.tags) {
+				const lowerTag = tag.toLowerCase();
+				if (lowerTag === q) {
+					score = Math.max(score, 120);
+				} else if (matchesToken(lowerTag, q, shortWordOnly)) {
+					score = Math.max(score, lowerTag.startsWith(q) ? 80 : 60);
+				}
+			}
+
+			for (const alias of entry.aliases || []) {
+				const lowerAlias = alias.toLowerCase();
+				if (lowerAlias === q) {
+					score = Math.max(score, 75);
+				} else if (!shortWordOnly && lowerAlias.includes(q)) {
+					score = Math.max(score, 40);
+				}
+			}
+
+			if (matchesToken(entry.title, q, shortWordOnly)) {
+				score = Math.max(score, 55);
+			}
+			if (matchesToken(entry.context, q, shortWordOnly)) {
+				score = Math.max(score, 30);
+			}
+			if (matchesToken(entry.summary, q, shortWordOnly)) {
+				score = Math.max(score, 20);
+			}
+
+			// Multi-word AND matching when full phrase did not directly match
+			if (score === 0 && q.includes(' ')) {
+				const tokens = q.split(/\s+/).filter(Boolean);
+				const haystack = [
+					entry.title,
+					entry.context,
+					entry.summary,
+					...entry.tags,
+					...(entry.aliases || []),
+				].join(' ');
+				if (tokens.every((t) => matchesToken(haystack, t, t.length <= 2))) {
+					score = 25;
+				}
+			}
+
+			return score;
+		}
+
+		function setupSearchPalette() {
+			const dialog = document.getElementById('search-dialog');
+			const input = document.getElementById('search-input');
+			const clearBtn = document.getElementById('search-clear');
+			const closeBtn = document.getElementById('search-close');
+			const statusEl = document.getElementById('search-status');
+			const resultsEl = document.getElementById('search-results');
+			const dataEl = document.getElementById('search-index-data');
+			const quickTagsWrap = document.getElementById('search-quick-tags');
+			const spotlightBar = document.getElementById('spotlight-bar');
+			const spotlightTerm = document.getElementById('spotlight-term');
+			const spotlightSearchAll = document.getElementById('spotlight-search-all');
+			const spotlightDismiss = document.getElementById('spotlight-dismiss');
+
+			if (!dialog || !input || !resultsEl || !dataEl) return;
+
+			let entries = [];
+			try {
+				entries = JSON.parse(dataEl.textContent || '[]');
+			} catch {
+				entries = [];
+			}
+
+			let lastFocusedEl = null;
+			let activeIndex = -1;
+			let activeHighlightTerm = '';
+
+			const clearSpotlight = (updateHistory = true) => {
+				document
+					.querySelectorAll('.search-spotlight')
+					.forEach((el) => el.classList.remove('search-spotlight'));
+				document
+					.querySelectorAll('.tag-matched')
+					.forEach((el) => el.classList.remove('tag-matched'));
+				activeHighlightTerm = '';
+				if (spotlightBar) spotlightBar.hidden = true;
+
+				if (updateHistory) {
+					const url = new URL(window.location.href);
+					if (url.searchParams.has('highlight')) {
+						url.searchParams.delete('highlight');
+						window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+					}
+				}
+			};
+
+			const applySpotlight = (targetId, term) => {
+				clearSpotlight(false);
+				if (!targetId) return;
+				const target = document.getElementById(targetId);
+				if (!target) return;
+
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				target.scrollIntoView({
+					behavior: reducedMotion ? 'auto' : 'smooth',
+					block: 'center',
+				});
+
+				target.classList.add('search-spotlight');
+
+				if (term) {
+					activeHighlightTerm = term;
+					const tagNodes = target.querySelectorAll('[data-tag]');
+					tagNodes.forEach((node) => {
+						const tagName = node.getAttribute('data-tag') || '';
+						if (tagMatchesQuery(tagName, term)) {
+							node.classList.add('tag-matched');
+						}
+					});
+
+					if (spotlightBar && spotlightTerm) {
+						spotlightTerm.textContent = term;
+						spotlightBar.hidden = false;
+					}
+				}
+			};
+
+			const syncQuickTags = (query) => {
+				if (!quickTagsWrap) return;
+				const q = query.trim().toLowerCase();
+				quickTagsWrap.querySelectorAll('[data-quick-tag]').forEach((btn) => {
+					const tag = (btn.getAttribute('data-quick-tag') || '').toLowerCase();
+					const isActive = q.length > 0 && tag === q;
+					btn.classList.toggle('active', isActive);
+					btn.setAttribute('aria-pressed', String(isActive));
+				});
+			};
+
+			const setSelectedResult = (nextIndex) => {
+				const links = Array.from(resultsEl.querySelectorAll('.search-result'));
+				if (links.length === 0) {
+					activeIndex = -1;
+					return;
+				}
+				const clamped = ((nextIndex % links.length) + links.length) % links.length;
+				activeIndex = clamped;
+				links.forEach((link, idx) => {
+					link.classList.toggle('is-selected', idx === clamped);
+				});
+				links[clamped].scrollIntoView({ block: 'nearest' });
+			};
+
+			const renderResults = (rawQuery) => {
+				const query = rawQuery.trim();
+				if (clearBtn) clearBtn.hidden = query.length === 0;
+				syncQuickTags(query);
+
+				const scored = entries
+					.map((entry) => ({ entry, score: scoreEntry(entry, query) }))
+					.filter((item) => item.score > 0);
+
+				if (query) {
+					scored.sort((a, b) => b.score - a.score);
+				}
+
+				resultsEl.replaceChildren();
+				activeIndex = -1;
+
+				if (scored.length === 0) {
+					if (statusEl) {
+						statusEl.textContent = `No matches found for "${query}".`;
+					}
+					const empty = document.createElement('div');
+					empty.className = 'search-empty';
+					empty.textContent =
+						'No matching tags, projects, or roles found. Try a technology such as Terraform, Go, Kubernetes, or Google Cloud.';
+					resultsEl.appendChild(empty);
+					return;
+				}
+
+				const pages = [...new Set(scored.map((item) => item.entry.pageLabel))];
+				const pageSummary = pages.join(' and ');
+				if (statusEl) {
+					if (!query) {
+						statusEl.textContent = `${scored.length} indexed items across ${pageSummary}.`;
+					} else {
+						const noun = scored.length === 1 ? 'result' : 'results';
+						statusEl.textContent = `${scored.length} ${noun} across ${pageSummary} for "${query}".`;
+					}
+				}
+
+				const groups = new Map();
+				for (const category of CATEGORY_ORDER) {
+					groups.set(category, []);
+				}
+				for (const item of scored) {
+					const list = groups.get(item.entry.category) || [];
+					list.push(item);
+					groups.set(item.entry.category, list);
+				}
+
+				const currentRoute = normalizeRoute(window.location.pathname);
+
+				for (const category of CATEGORY_ORDER) {
+					const items = groups.get(category) || [];
+					if (items.length === 0) continue;
+
+					const groupEl = document.createElement('div');
+					groupEl.className = 'search-group';
+
+					const heading = document.createElement('div');
+					heading.className = 'search-group-heading';
+					heading.textContent = `${category} (${items.length})`;
+					groupEl.appendChild(heading);
+
+					for (const { entry } of items) {
+						const link = document.createElement('a');
+						link.className = 'search-result';
+						const targetRoute = normalizeRoute(entry.route);
+						const params = query ? `?highlight=${encodeURIComponent(query)}` : '';
+						link.href = `${targetRoute === '/' ? '/' : targetRoute}${params}#${entry.id}`;
+
+						const top = document.createElement('div');
+						top.className = 'search-result-top';
+
+						const title = document.createElement('span');
+						title.className = 'search-result-title';
+						title.textContent = entry.title;
+
+						const pageBadge = document.createElement('span');
+						pageBadge.className = 'search-result-page';
+						pageBadge.textContent = entry.pageLabel;
+
+						top.append(title, pageBadge);
+
+						const context = document.createElement('div');
+						context.className = 'search-result-context';
+						context.textContent = entry.context;
+
+						const summary = document.createElement('div');
+						summary.className = 'search-result-summary';
+						summary.textContent = entry.summary;
+
+						const tagsWrap = document.createElement('div');
+						tagsWrap.className = 'search-result-tags';
+						for (const tag of entry.tags) {
+							const pill = document.createElement('span');
+							pill.className = 'search-result-tag';
+							if (query && tagMatchesQuery(tag, query)) {
+								pill.classList.add('is-match');
+							}
+							pill.textContent = tag;
+							tagsWrap.appendChild(pill);
+						}
+
+						link.append(top, context, summary, tagsWrap);
+
+						link.addEventListener('click', (event) => {
+							if (targetRoute === currentRoute) {
+								event.preventDefault();
+								closeDialog(false);
+								const nextUrl = `${currentRoute}${params}#${entry.id}`;
+								window.history.replaceState({}, '', nextUrl);
+								applySpotlight(entry.id, query || entry.title);
+							}
+						});
+
+						groupEl.appendChild(link);
+					}
+
+					resultsEl.appendChild(groupEl);
+				}
+
+				if (query) {
+					setSelectedResult(0);
+				}
+			};
+
+			const openDialog = (initialQuery = '') => {
+				lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+				if (!dialog.open) {
+					dialog.showModal();
+				}
+				input.value = initialQuery;
+				renderResults(initialQuery);
+				input.focus();
+				input.setSelectionRange(input.value.length, input.value.length);
+			};
+
+			const closeDialog = (restoreFocus = true) => {
+				if (dialog.open) {
+					dialog.close();
+				}
+				if (restoreFocus && lastFocusedEl && document.contains(lastFocusedEl)) {
+					lastFocusedEl.focus();
+				}
+			};
+
+			// Header search trigger
+			document.querySelectorAll('[data-open-search]').forEach((trigger) => {
+				trigger.addEventListener('click', () => openDialog(''));
+			});
+
+			// Interactive tag pills across pages
+			document.addEventListener('click', (event) => {
+				const target = event.target instanceof Element ? event.target.closest('button[data-tag]') : null;
+				if (!target) return;
+				const tag = target.getAttribute('data-tag') || '';
+				if (tag) {
+					openDialog(tag);
+				}
+			});
+
+			// Quick-pick tags inside modal
+			if (quickTagsWrap) {
+				quickTagsWrap.addEventListener('click', (event) => {
+					const btn =
+						event.target instanceof Element ? event.target.closest('[data-quick-tag]') : null;
+					if (!btn) return;
+					const tag = btn.getAttribute('data-quick-tag') || '';
+					const nextValue = input.value.trim().toLowerCase() === tag.toLowerCase() ? '' : tag;
+					input.value = nextValue;
+					renderResults(nextValue);
+					input.focus();
+				});
+			}
+
+			input.addEventListener('input', () => {
+				renderResults(input.value);
+			});
+
+			if (clearBtn) {
+				clearBtn.addEventListener('click', () => {
+					input.value = '';
+					renderResults('');
+					input.focus();
+				});
+			}
+
+			if (closeBtn) {
+				closeBtn.addEventListener('click', () => closeDialog(true));
+			}
+
+			// Clicking the backdrop closes the dialog
+			dialog.addEventListener('click', (event) => {
+				if (event.target === dialog) {
+					closeDialog(true);
+				}
+			});
+
+			dialog.addEventListener('cancel', (event) => {
+				event.preventDefault();
+				closeDialog(true);
+			});
+
+			// Keyboard navigation inside the dialog
+			dialog.addEventListener('keydown', (event) => {
+				if (event.key === 'Escape') {
+					event.preventDefault();
+					closeDialog(true);
+				} else if (event.key === 'ArrowDown') {
+					event.preventDefault();
+					setSelectedResult(activeIndex + 1);
+				} else if (event.key === 'ArrowUp') {
+					event.preventDefault();
+					setSelectedResult(activeIndex - 1);
+				} else if (event.key === 'Enter' && document.activeElement === input) {
+					const links = Array.from(resultsEl.querySelectorAll('.search-result'));
+					const targetLink = links[activeIndex >= 0 ? activeIndex : 0];
+					if (targetLink) {
+						event.preventDefault();
+						targetLink.click();
+					}
+				}
+			});
+
+			// Global keyboard shortcuts: Cmd/Ctrl+K or '/' opens search; Esc clears spotlight
+			document.addEventListener('keydown', (event) => {
+				const tagName =
+					event.target instanceof HTMLElement ? event.target.tagName.toLowerCase() : '';
+				const isEditable =
+					tagName === 'input' ||
+					tagName === 'textarea' ||
+					(event.target instanceof HTMLElement && event.target.isContentEditable);
+
+				if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+					event.preventDefault();
+					if (dialog.open) {
+						closeDialog(true);
+					} else {
+						openDialog('');
+					}
+					return;
+				}
+
+				if (event.key === '/' && !isEditable && !event.metaKey && !event.ctrlKey && !event.altKey) {
+					if (!dialog.open) {
+						event.preventDefault();
+						openDialog('');
+					}
+					return;
+				}
+
+				if (event.key === 'Escape' && !dialog.open && activeHighlightTerm) {
+					clearSpotlight(true);
+				}
+			});
+
+			if (spotlightSearchAll) {
+				spotlightSearchAll.addEventListener('click', () => {
+					openDialog(activeHighlightTerm);
+				});
+			}
+
+			if (spotlightDismiss) {
+				spotlightDismiss.addEventListener('click', () => {
+					clearSpotlight(true);
+				});
+			}
+
+			// Apply cross-page spotlight on initial load if ?highlight=...#target-id is present
+			const initialUrl = new URL(window.location.href);
+			const initialHighlight = initialUrl.searchParams.get('highlight') || '';
+			const initialHash = initialUrl.hash.replace(/^#/, '');
+			if (initialHighlight && initialHash) {
+				requestAnimationFrame(() => {
+					applySpotlight(initialHash, initialHighlight);
+				});
+			}
+		}
+
+		setupSearchPalette();
+	})();
+</script>

@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { SITE_SUBTITLE, SITE_TITLE } from '../consts';
+import { EDUCATION, EXPERIENCE_ORGS } from '../data/portfolio';
 
 const pageTitle = `${SITE_TITLE} | Experience`;
 const pageDescription =
@@ -164,7 +165,7 @@ const pageDescription =
 			color: var(--accent);
 		}
 
-		.timeline-item:hover .tag {
+		.timeline-item:hover .tag:not(.tag-matched):not(:hover):not(:focus-visible) {
 			border-color: rgba(var(--accent-rgb), 0.45);
 			background: rgba(var(--accent-rgb), 0.10);
 			color: rgb(var(--black));
@@ -197,29 +198,29 @@ const pageDescription =
 		}
 
 		.education-card:hover,
-		.education-card:focus-visible {
+		.education-card:focus-within {
 			transform: translateY(-5px) scale(1.006);
 			background: var(--glass-glaze-hover), var(--glass-bg-hover);
 			box-shadow: var(--box-shadow-hover);
 		}
 
 		.org-group:hover,
-		.org-group:focus-visible {
+		.org-group:focus-within {
 			transform: translateY(-4px);
 			background: var(--glass-glaze-hover), var(--glass-bg-hover);
 			box-shadow: var(--box-shadow-hover);
 		}
 
 		.education-card:hover::before,
-		.education-card:focus-visible::before,
+		.education-card:focus-within::before,
 		.org-group:hover::before,
-		.org-group:focus-visible::before {
+		.org-group:focus-within::before {
 			padding: 1.5px;
 			background: var(--glass-rim-hover);
 		}
 
-		.education-card:hover .tag,
-		.education-card:focus-visible .tag {
+		.education-card:hover .tag:not(.tag-matched):not(:hover):not(:focus-visible),
+		.education-card:focus-within .tag:not(.tag-matched):not(:hover):not(:focus-visible) {
 			border-color: rgba(var(--accent-rgb), 0.45);
 			background: rgba(var(--accent-rgb), 0.10);
 			color: rgb(var(--black));
@@ -238,9 +239,9 @@ const pageDescription =
 
 		@media (prefers-reduced-transparency: reduce) {
 			.education-card:hover,
-			.education-card:focus-visible,
+			.education-card:focus-within,
 			.org-group:hover,
-			.org-group:focus-visible {
+			.org-group:focus-within {
 				border-color: var(--glass-border-hover);
 			}
 		}
@@ -329,13 +330,13 @@ const pageDescription =
 			<h2 id="education-heading">Education</h2>
 		</div>
 
-		<article class="glass-panel education-card current">
+		<article id={EDUCATION.id} class="glass-panel education-card current">
 			<div class="education-header">
 				<div>
-					<h3 class="education-institution">Keele University</h3>
-					<p class="education-degree">Master of Science (MSc), Computer Science</p>
+					<h3 class="education-institution">{EDUCATION.institution}</h3>
+					<p class="education-degree">{EDUCATION.degree}</p>
 				</div>
-				<span class="role-date">Apr 2025 – Jun 2027</span>
+				<span class="role-date">{EDUCATION.date}</span>
 			</div>
 			<ul class="achievements">
 				<li>
@@ -358,16 +359,20 @@ const pageDescription =
 				</li>
 			</ul>
 			<ul class="tag-list" aria-label="MSc Modules">
-				<li class="tag">Advanced Programming Techniques</li>
-				<li class="tag">Design and Programming</li>
-				<li class="tag">Fundamentals of Computer Science</li>
-				<li class="tag">MSc Project</li>
-				<li class="tag">MSc Project Literature Review and Problem Formulation</li>
-				<li class="tag">Research and Consultancy Skills</li>
-				<li class="tag">Software Engineering with Group Project</li>
-				<li class="tag">Statistical Data Analytics and Databases</li>
-				<li class="tag">User Interaction Design</li>
-				<li class="tag">Web Technologies and Security</li>
+				{
+					EDUCATION.tags.map((tag) => (
+						<li>
+							<button
+								type="button"
+								class="tag"
+								data-tag={tag}
+								aria-label={`Search site for ${tag}`}
+							>
+								{tag}
+							</button>
+						</li>
+					))
+				}
 			</ul>
 		</article>
 	</section>
@@ -377,201 +382,51 @@ const pageDescription =
 			<h2 id="career-heading">Professional Timeline</h2>
 		</div>
 
-		<!-- Springer Nature -->
-		<article class="glass-panel org-group" aria-label="Springer Nature career history">
-			<div class="org-header">
-				<h3 class="org-name">Springer Nature</h3>
-				<div class="org-meta">Full-time · London, England, United Kingdom</div>
-			</div>
-
-			<ol class="timeline">
-				<li class="timeline-item current">
-					<span class="timeline-marker" aria-hidden="true"></span>
-					<div class="role-header">
-						<h4 class="role-title">Platform Engineer</h4>
-						<span class="role-date">Aug 2026 – Present</span>
+		{
+			EXPERIENCE_ORGS.map((org) => (
+				<article
+					id={org.id}
+					class="glass-panel org-group"
+					aria-label={`${org.name} career history`}
+				>
+					<div class="org-header">
+						<h3 class="org-name">{org.name}</h3>
+						<div class="org-meta">{org.meta}</div>
 					</div>
-					<ul class="achievements">
-						<li>
-							Design, build and maintain internal developer platforms (IDPs) and self-service
-							toolchains to let development teams ship code faster and more safely.
-						</li>
-						<li>
-							Architected and delivered a cloud-native data archival platform on Google Cloud (Cloud
-							Storage, BigQuery, and a containerised Flask API), replacing legacy datacentre VM and
-							spreadsheet lookups with instant, zero-extraction file retrieval by ID.
-						</li>
-					</ul>
-					<ul class="tag-list" aria-label="Technologies and focus areas">
-						<li class="tag">Go</li>
-						<li class="tag">Google Cloud</li>
-						<li class="tag">Kubernetes</li>
-						<li class="tag">Terraform</li>
-						<li class="tag">Terragrunt</li>
-					</ul>
-				</li>
 
-				<li class="timeline-item">
-					<span class="timeline-marker" aria-hidden="true"></span>
-					<div class="role-header">
-						<h4 class="role-title">Cloud Engineer</h4>
-						<span class="role-date">Feb 2024 – Aug 2026 · 2 yrs 7 mos</span>
-					</div>
-					<ul class="achievements">
-						<li>
-							Provide operations, deployment support, and consultancy services for production
-							systems running on Google Cloud.
-						</li>
-						<li>
-							Engineered and sustained highly available, large-scale production environments on
-							Google Cloud, actively modernising legacy infrastructure components to reduce
-							operational friction.
-						</li>
-					</ul>
-					<ul class="tag-list" aria-label="Technologies and focus areas">
-						<li class="tag">Automation</li>
-						<li class="tag">Bash/shell</li>
-						<li class="tag">Cloud Operations</li>
-						<li class="tag">Google Cloud</li>
-						<li class="tag">Terraform</li>
-					</ul>
-				</li>
-
-				<li class="timeline-item">
-					<span class="timeline-marker" aria-hidden="true"></span>
-					<div class="role-header">
-						<h4 class="role-title">DevOps Engineer</h4>
-						<span class="role-date">Apr 2019 – Feb 2024 · 4 yrs 11 mos</span>
-					</div>
-					<ul class="achievements">
-						<li>
-							Operational &amp; optimisation support for CI/CD pipelines using Jenkins and AWS.
-						</li>
-						<li>Reduced OPEX by $30,000+ by leveraging AWS Trusted Advisor.</li>
-					</ul>
-					<ul class="tag-list" aria-label="Technologies and focus areas">
-						<li class="tag">AWS</li>
-						<li class="tag">CI/CD Pipelines</li>
-						<li class="tag">Cost Optimisation</li>
-						<li class="tag">Jenkins</li>
-						<li class="tag">Terraform</li>
-					</ul>
-				</li>
-
-				<li class="timeline-item">
-					<span class="timeline-marker" aria-hidden="true"></span>
-					<div class="role-header">
-						<h4 class="role-title">Senior Platform Support Engineer</h4>
-						<span class="role-date">Mar 2016 – Apr 2019 · 3 yrs 2 mos</span>
-					</div>
-					<ul class="achievements">
-						<li>
-							Led a two-person engineering team, delivering infrastructure and development support.
-						</li>
-						<li>
-							Developed a self-service web portal using Jira Service Desk, enabling thousands of
-							staff to access critical services autonomously.
-						</li>
-					</ul>
-					<ul class="tag-list" aria-label="Technologies and focus areas">
-						<li class="tag">Jira Service Desk</li>
-						<li class="tag">Linux Administration</li>
-						<li class="tag">Platform Support</li>
-						<li class="tag">Self-Service Portals</li>
-						<li class="tag">Team Leadership</li>
-					</ul>
-				</li>
-
-				<li class="timeline-item">
-					<span class="timeline-marker" aria-hidden="true"></span>
-					<div class="role-header">
-						<h4 class="role-title">Head of Service Delivery and Workflow Support</h4>
-						<span class="role-date">May 2014 – Mar 2016 · 1 yr 11 mos</span>
-					</div>
-					<ul class="achievements">
-						<li>
-							Led and managed a global team of ~14 engineers, including Technical Support Engineers
-							and Senior Software Development Tech Leads, delivering software development and
-							technical support services.
-						</li>
-						<li>
-							Implemented structured release planning methodologies, enabling the successful
-							delivery of ~48 major software releases in two years.
-						</li>
-					</ul>
-					<ul class="tag-list" aria-label="Technologies and focus areas">
-						<li class="tag">Operations Leadership</li>
-						<li class="tag">Oracle Database 11g</li>
-						<li class="tag">Release Management</li>
-						<li class="tag">Service Delivery</li>
-						<li class="tag">SQL</li>
-					</ul>
-				</li>
-			</ol>
-		</article>
-
-		<!-- BioMed Central -->
-		<article class="glass-panel org-group" aria-label="BioMed Central career history">
-			<div class="org-header">
-				<h3 class="org-name">BioMed Central</h3>
-				<div class="org-meta">Full-time · London, England, United Kingdom</div>
-			</div>
-
-			<ol class="timeline">
-				<li class="timeline-item">
-					<span class="timeline-marker" aria-hidden="true"></span>
-					<div class="role-header">
-						<h4 class="role-title">Technical Support Lead</h4>
-						<span class="role-date">Oct 2012 – May 2014 · 1 yr 8 mos</span>
-					</div>
-					<ul class="achievements">
-						<li>
-							Led a team of two Technical Support Engineers, managing 1st/2nd line support for a
-							diverse portfolio of frontend web and backend database applications, ensuring strict
-							SLA compliance.
-						</li>
-						<li>
-							Recognised with the prestigious Staff Excellence Award in IT (2013) for outstanding
-							contributions to technical support and service delivery.
-						</li>
-					</ul>
-					<ul class="tag-list" aria-label="Technologies and focus areas">
-						<li class="tag">Oracle Database 11g</li>
-						<li class="tag">Service Delivery</li>
-						<li class="tag">SLA Compliance</li>
-						<li class="tag">SQL</li>
-						<li class="tag">Technical Leadership</li>
-					</ul>
-				</li>
-
-				<li class="timeline-item">
-					<span class="timeline-marker" aria-hidden="true"></span>
-					<div class="role-header">
-						<h4 class="role-title">Technical Support Engineer</h4>
-						<span class="role-date">Oct 2008 – Oct 2012 · 4 yrs 1 mo</span>
-					</div>
-					<ul class="achievements">
-						<li>
-							Delivered business-critical 1st line technical support for ~250 staff, maintaining
-							uptime and performance across BioMed Central's frontend web and backend database
-							applications.
-						</li>
-						<li>
-							Designed and implemented BioMed Central's first incident management system using
-							Jira, streamlining support operations and efficiently handling 40,000+ support
-							requests.
-						</li>
-					</ul>
-					<ul class="tag-list" aria-label="Technologies and focus areas">
-						<li class="tag">Application Operations</li>
-						<li class="tag">Incident Management</li>
-						<li class="tag">Jira</li>
-						<li class="tag">Oracle Database 11g</li>
-						<li class="tag">SQL</li>
-					</ul>
-				</li>
-			</ol>
-		</article>
+					<ol class="timeline">
+						{org.roles.map((role) => (
+							<li id={role.id} class:list={['timeline-item', { current: role.current }]}>
+								<span class="timeline-marker" aria-hidden="true" />
+								<div class="role-header">
+									<h4 class="role-title">{role.title}</h4>
+									<span class="role-date">{role.date}</span>
+								</div>
+								<ul class="achievements">
+									{role.achievements.map((achievement) => (
+										<li>{achievement}</li>
+									))}
+								</ul>
+								<ul class="tag-list" aria-label={`Technologies and focus areas for ${role.title}`}>
+									{role.tags.map((tag) => (
+										<li>
+											<button
+												type="button"
+												class="tag"
+												data-tag={tag}
+												aria-label={`Search site for ${tag}`}
+											>
+												{tag}
+											</button>
+										</li>
+									))}
+								</ul>
+							</li>
+						))}
+					</ol>
+				</article>
+			))
+		}
 	</section>
 
 	<div class="cta-section">
